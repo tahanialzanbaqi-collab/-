@@ -1,0 +1,1928 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مختبر البروفيسور: رحلة الاختبارات المعيارية للصف الرابع</title>
+
+    <!-- خط تجوال العربي الأنيق -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        blossom: '#FF4D8D',
+                        bubbles: '#38BDF8',
+                        buttercup: '#22C55E',
+                        townsvilleDark: '#14162E',
+                        townsvilleLight: '#1E2142',
+                        mojoPurple: '#9333EA',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- تنسيقات القصص المصورة Comic Style والاحتفالات -->
+    <style>
+        body {
+            background: linear-gradient(160deg, #14162E 0%, #1E2142 55%, #191B38 100%);
+            color: #F8FAFC;
+            font-family: 'Tajawal', sans-serif;
+            overflow-x: hidden;
+            user-select: none;
+        }
+
+        .comic-card {
+            border: 3px solid #090A1A;
+            box-shadow: 0 7px 0 #090A1A;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .comic-btn {
+            border: 3px solid #090A1A;
+            box-shadow: 0 5px 0 #090A1A;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+        .comic-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 #090A1A;
+        }
+
+        @keyframes floatHero {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(1deg); }
+        }
+        .animate-float-hero {
+            animation: floatHero 3.2s ease-in-out infinite;
+        }
+
+        @keyframes confettiFall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+        }
+        .confetti-piece {
+            position: fixed;
+            top: -12px;
+            width: 11px;
+            height: 11px;
+            z-index: 999;
+            pointer-events: none;
+            animation: confettiFall 2.8s linear forwards;
+        }
+
+        @keyframes starSparkle {
+            0% { transform: scale(0) rotate(0deg); opacity: 0; }
+            35% { transform: scale(1.25) rotate(90deg); opacity: 1; }
+            70% { transform: scale(0.9) rotate(180deg); opacity: 0.9; }
+            100% { transform: scale(0) rotate(270deg); opacity: 0; }
+        }
+        .sparkle-star {
+            position: fixed;
+            z-index: 10000;
+            pointer-events: none;
+            animation: starSparkle 1.8s ease-in-out forwards;
+            filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.9));
+        }
+
+        /* تنسيق الكسور والأعداد الكسرية رياضيا بسطا ومقاما */
+        .math-frac {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            vertical-align: middle;
+            margin: 0 0.22rem;
+            line-height: 1.05;
+            font-weight: 900;
+            font-size: 0.92em;
+        }
+        .math-frac .num {
+            border-bottom: 2px solid currentColor;
+            padding: 0 0.28rem 0.08rem;
+            min-width: 1.25rem;
+            text-align: center;
+        }
+        .math-frac .den {
+            padding: 0.08rem 0.28rem 0;
+            min-width: 1.25rem;
+            text-align: center;
+        }
+        .math-mixed {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.15rem;
+            vertical-align: middle;
+            margin: 0 0.2rem;
+            font-weight: 900;
+        }
+        .math-mixed .whole {
+            font-size: 1.08em;
+            line-height: 1;
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .cert-active-print #main-app-shell > header,
+        .cert-active-print #main-app-shell > main > .tab-view,
+        .cert-active-print #printable-certificate button {
+            display: none !important;
+        }
+        .cert-active-print #view-profile {
+            display: block !important;
+        }
+        .cert-active-print #printable-certificate {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 100%;
+            z-index: 9999;
+            background: #14162E !important;
+            color: #ffffff !important;
+            padding: 2.5rem;
+            border-radius: 1.5rem;
+            border: 4px solid #FACC15 !important;
+        }
+
+        @media print {
+            @page { size: A4 landscape; margin: 10mm; }
+            body * { visibility: hidden; }
+            #printable-certificate, #printable-certificate * { visibility: visible; }
+            #printable-certificate {
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: #14162E !important;
+                color: #ffffff !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+                padding: 2.5rem;
+                border-radius: 1.5rem;
+                border: 4px solid #FACC15 !important;
+            }
+            #printable-certificate button { display: none !important; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- حاوية الإشعارات المنبثقة -->
+    <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- شاشة الترحيب وتصميم الشخصية -->
+    <section id="landing-screen" class="min-h-screen flex flex-col items-center justify-center p-4 sm:p-6 text-center relative overflow-hidden">
+        <div class="absolute top-10 right-6 w-64 h-64 bg-blossom/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-10 left-6 w-72 h-72 bg-bubbles/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-buttercup/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-3xl w-full z-10 flex flex-col items-center">
+            <!-- صف الشخصيات الترحيبي -->
+            <div class="flex items-end justify-center gap-2 sm:gap-4 mb-5">
+                <div class="w-16 h-16 sm:w-24 sm:h-24 animate-float-hero" style="animation-delay: 0.2s;" id="welcome-svg-bubbles"></div>
+                <div class="w-20 h-20 sm:w-28 sm:h-28 animate-float-hero" id="welcome-svg-blossom"></div>
+                <div class="w-16 h-16 sm:w-24 sm:h-24 animate-float-hero" style="animation-delay: 0.4s;" id="welcome-svg-buttercup"></div>
+                <div class="w-16 h-16 sm:w-24 sm:h-24 hidden sm:block animate-float-hero" style="animation-delay: 0.6s;" id="welcome-svg-professor"></div>
+            </div>
+
+            <span class="inline-block bg-yellow-400 text-[#090A1A] font-black text-xs sm:text-sm px-4 py-1.5 rounded-full border-2 border-[#090A1A] mb-3 shadow-md">
+                مدينة تاونزفيل للرياضيات
+            </span>
+
+            <h1 class="text-3xl sm:text-5xl font-black text-white leading-tight mb-2 drop-shadow-[0_4px_0_#090A1A]">
+                مختبر البروفيسور: رحلة الاختبارات المعيارية للصف الرابع
+            </h1>
+            <p class="text-yellow-300 font-extrabold text-base sm:text-xl mb-3">
+                السكر والتوابل وكل شئ جميل ...وقوة الرياضيات
+            </p>
+            <div class="mb-6 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 text-sm sm:text-base font-black text-white">
+                <span class="bg-townsvilleLight/90 border-2 border-blossom px-4 py-1.5 rounded-full">إعداد المعلمة تهاني الزنبقي</span>
+                <span class="bg-townsvilleLight/90 border-2 border-bubbles px-4 py-1.5 rounded-full">مدرسة الموهوبات العلمية بالطائف</span>
+            </div>
+
+            <!-- بطاقة تسجيل الطالبة واختيار البطلة -->
+            <form id="setup-form" onsubmit="startMissionSubmit(event)" class="w-full max-w-xl bg-townsvilleLight rounded-3xl p-5 sm:p-7 comic-card text-right space-y-5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="student-name-input" class="block text-xs font-black text-yellow-300 mb-1.5">اسم البطلة</label>
+                        <input type="text" id="student-name-input" required placeholder="اكتبي اسمك هنا"
+                            class="w-full px-4 py-3 rounded-2xl bg-townsvilleDark border-2 border-white/20 focus:border-blossom focus:outline-none text-white font-bold text-base">
+                    </div>
+                    <div>
+                        <label for="student-class-select" class="block text-xs font-black text-yellow-300 mb-1.5">الصف الدراسي</label>
+                        <select id="student-class-select" disabled
+                            class="w-full px-4 py-3 rounded-2xl bg-townsvilleDark border-2 border-white/20 text-white font-bold text-base opacity-95">
+                            <option value="الصف الرابع">الصف الرابع</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- اختيار الشخصية المفضلة -->
+                <div>
+                    <p class="text-xs font-black text-yellow-300 mb-2.5 text-center">اختاري شخصيتك المفضلة للمهمة</p>
+                    <div class="grid grid-cols-3 gap-3" id="hero-picker-grid">
+                        <button type="button" onclick="selectLandingHero('blossom')" data-hero="blossom" class="hero-pick-btn bg-townsvilleDark rounded-2xl p-3 border-3 border-blossom flex flex-col items-center gap-1.5 transition">
+                            <div class="w-14 h-14" id="pick-svg-blossom"></div>
+                            <span class="font-black text-sm text-blossom">بلوسوم</span>
+                        </button>
+                        <button type="button" onclick="selectLandingHero('bubbles')" data-hero="bubbles" class="hero-pick-btn bg-townsvilleDark rounded-2xl p-3 border-2 border-white/15 flex flex-col items-center gap-1.5 transition">
+                            <div class="w-14 h-14" id="pick-svg-bubbles"></div>
+                            <span class="font-black text-sm text-bubbles">بابلز</span>
+                        </button>
+                        <button type="button" onclick="selectLandingHero('buttercup')" data-hero="buttercup" class="hero-pick-btn bg-townsvilleDark rounded-2xl p-3 border-2 border-white/15 flex flex-col items-center gap-1.5 transition">
+                            <div class="w-14 h-14" id="pick-svg-buttercup"></div>
+                            <span class="font-black text-sm text-buttercup">باتركاب</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                    <button type="submit" class="flex-1 bg-gradient-to-l from-blossom to-[#E11D48] text-white font-black py-3.5 px-6 rounded-2xl comic-btn text-base">
+                        ابدئي المهمة يا بطلة
+                    </button>
+                    <button type="button" onclick="openTeacherAuthModal()" class="sm:w-auto bg-yellow-400 text-[#090A1A] font-black py-3.5 px-6 rounded-2xl comic-btn text-base">
+                        مختبر المعلمة
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- نافذة كلمة مرور مختبر المعلمة -->
+    <div id="teacher-auth-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-townsvilleLight rounded-3xl max-w-sm w-full p-6 comic-card text-center">
+            <div class="w-20 h-20 mx-auto mb-3" id="auth-professor-svg"></div>
+            <h3 class="text-xl font-black text-yellow-300 mb-1">دخول مختبر المعلمة</h3>
+            <p class="text-xs text-gray-300 mb-4">أدخلي كلمة المرور لمتابعة نتائج بطلات الصف الرابع</p>
+            <form onsubmit="verifyTeacherPassword(event)" class="space-y-4">
+                <input type="password" id="teacher-pass-input" required autocomplete="off"
+                    class="w-full text-center tracking-widest px-4 py-3 rounded-2xl bg-townsvilleDark border-2 border-white/20 focus:border-yellow-400 focus:outline-none text-white font-black text-lg">
+                <div class="flex gap-3">
+                    <button type="button" onclick="closeTeacherAuthModal()" class="w-1/3 py-3 rounded-2xl bg-white/10 text-gray-200 font-bold border-2 border-[#090A1A]">إلغاء</button>
+                    <button type="submit" class="w-2/3 py-3 rounded-2xl bg-yellow-400 text-[#090A1A] font-black comic-btn">دخول المختبر</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- واجهة المنصة الرئيسية -->
+    <div id="main-app-shell" class="hidden flex-col min-h-screen">
+
+        <!-- شريط التنقل العلوي -->
+        <header class="sticky top-0 z-30 bg-[#11132A]/95 backdrop-blur-md border-b-4 border-[#090A1A]">
+            <div class="max-w-6xl mx-auto px-4 py-2.5 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchTab('home')">
+                    <div id="header-hero-avatar" class="w-11 h-11 rounded-2xl bg-townsvilleLight border-2 border-[#090A1A] p-0.5 shadow-md overflow-hidden"></div>
+                    <div>
+                        <span class="block font-black text-sm sm:text-base text-white leading-tight" id="header-student-name">بطلة</span>
+                        <span class="text-[11px] font-extrabold text-yellow-300 block" id="header-hero-label">بلوسوم · الصف الرابع</span>
+                        <span class="text-[10px] font-bold text-gray-300 hidden md:block">إعداد المعلمة تهاني الزنبقي · مدرسة الموهوبات العلمية بالطائف</span>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <div class="bg-townsvilleLight border-2 border-yellow-400 px-3 py-1 rounded-full flex items-center gap-1.5">
+                        <span class="text-yellow-300 font-black text-xs sm:text-sm" id="header-xp">٠ XP</span>
+                    </div>
+                    <div class="bg-blossom/20 border-2 border-blossom px-3 py-1 rounded-full hidden sm:flex items-center">
+                        <span class="text-pink-200 font-black text-xs" id="header-level">المستوى ١</span>
+                    </div>
+                    <div id="storage-status-pill" class="bg-white/10 border-2 border-white/25 px-3 py-1 rounded-full flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-buttercup"></span>
+                        <span class="text-[11px] font-black text-gray-200">حفظ محلي فقط</span>
+                    </div>
+                    <button type="button" id="sound-toggle-btn" onclick="toggleSoundEngine()" class="bg-yellow-400/20 hover:bg-yellow-400/30 text-yellow-200 text-xs font-black px-3 py-1.5 rounded-xl border border-yellow-300/50 transition">
+                        الصوت: مفعل
+                    </button>
+                    <button onclick="logoutToWelcome()" class="bg-white/10 hover:bg-white/20 text-white text-xs font-bold px-3 py-1.5 rounded-xl border border-white/20 transition">
+                        تبديل
+                    </button>
+                </div>
+            </div>
+
+            <!-- التبويبات الرئيسية المطلوبة -->
+            <nav class="bg-townsvilleLight border-t-2 border-[#090A1A]">
+                <div class="max-w-6xl mx-auto px-2 flex items-center justify-between sm:justify-center sm:gap-2 overflow-x-auto no-scrollbar">
+                    <button onclick="switchTab('home')" data-tab="home" class="nav-tab py-3 px-3 sm:px-4 text-xs sm:text-sm font-black border-b-4 border-blossom text-white whitespace-nowrap transition">
+                        الرئيسية
+                    </button>
+                    <button onclick="switchTab('map')" data-tab="map" class="nav-tab py-3 px-3 sm:px-4 text-xs sm:text-sm font-bold border-b-4 border-transparent text-gray-300 hover:text-white whitespace-nowrap transition">
+                        رحلتي
+                    </button>
+                    <button onclick="switchTab('quick')" data-tab="quick" class="nav-tab py-3 px-3 sm:px-4 text-xs sm:text-sm font-bold border-b-4 border-transparent text-gray-300 hover:text-white whitespace-nowrap transition">
+                        التدريب
+                    </button>
+                    <button onclick="switchTab('profile')" data-tab="profile" class="nav-tab py-3 px-3 sm:px-4 text-xs sm:text-sm font-bold border-b-4 border-transparent text-gray-300 hover:text-white whitespace-nowrap transition">
+                        شخصيتي
+                    </button>
+                    <button onclick="switchTab('mistakes')" data-tab="mistakes" class="nav-tab py-3 px-3 sm:px-4 text-xs sm:text-sm font-bold border-b-4 border-transparent text-gray-300 hover:text-white whitespace-nowrap transition flex items-center justify-center gap-1.5">
+                        <span>دفتر أخطائي</span>
+                        <span id="mistakes-badge" class="hidden bg-rose-500 text-white text-[10px] font-black px-1.5 py-0.5 rounded-full">٠</span>
+                    </button>
+                </div>
+            </nav>
+        </header>
+
+        <!-- المحتوى الرئيسي -->
+        <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-6">
+
+            <!-- تبويب الرئيسية -->
+            <div id="view-home" class="tab-view space-y-6">
+                <div id="home-hero-banner" class="bg-townsvilleLight rounded-3xl p-6 comic-card flex flex-col sm:flex-row items-center justify-between gap-5">
+                    <div class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-right">
+                        <div id="home-hero-svg" class="w-24 h-24 shrink-0 animate-float-hero"></div>
+                        <div>
+                            <span id="home-class-pill" class="inline-block bg-yellow-400 text-[#090A1A] text-xs font-black px-3 py-1 rounded-full border-2 border-[#090A1A] mb-2">الصف الرابع</span>
+                            <h2 class="text-2xl sm:text-3xl font-black text-white">أهلا يا بطلة الرياضيات <span id="home-student-name" class="text-yellow-300">نورة</span></h2>
+                            <p id="home-hero-quote" class="text-sm text-gray-200 font-bold mt-1">لننطلق الآن لإنقاذ مدينة تاونزفيل بذكائنا في الرياضيات</p>
+                            <p class="text-xs text-yellow-200 font-bold mt-2">إعداد المعلمة تهاني الزنبقي · مدرسة الموهوبات العلمية بالطائف</p>
+                        </div>
+                    </div>
+                    <button onclick="switchTab('map')" class="w-full sm:w-auto bg-buttercup text-[#090A1A] font-black py-3.5 px-7 rounded-2xl comic-btn text-base shrink-0">
+                        ابدئي رحلتي
+                    </button>
+                </div>
+
+                <!-- تحدي موجو جوجو -->
+                <div class="bg-gradient-to-l from-[#3B0764] to-townsvilleLight rounded-3xl p-5 comic-card flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="flex items-center gap-4">
+                        <div class="w-16 h-16 shrink-0" id="home-mojo-svg"></div>
+                        <div>
+                            <h3 class="text-lg font-black text-purple-200">رسالة تحدي من موجو جوجو</h3>
+                            <p class="text-xs text-gray-200 mt-1">هل تظنين أنك تستطيعين حل تحدياتي السريعة دون أي خطأ · أثبتي ذلك</p>
+                        </div>
+                    </div>
+                    <button onclick="startMojoQuickChallenge()" class="bg-mojoPurple text-white font-black text-xs sm:text-sm py-3 px-5 rounded-2xl comic-btn shrink-0">
+                        اقبلي التحدي السريع
+                    </button>
+                </div>
+
+                <!-- الإحصائيات السريعة -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <div class="bg-townsvilleLight rounded-2xl p-4 comic-card text-center">
+                        <p class="text-gray-300 text-xs font-bold mb-1">نقاط القوة XP</p>
+                        <p id="stat-xp" class="text-2xl font-black text-yellow-300">٠</p>
+                    </div>
+                    <div class="bg-townsvilleLight rounded-2xl p-4 comic-card text-center">
+                        <p class="text-gray-300 text-xs font-bold mb-1">المحطات المنجزة</p>
+                        <p id="stat-stations" class="text-2xl font-black text-bubbles">٠ من ٤</p>
+                    </div>
+                    <div class="bg-townsvilleLight rounded-2xl p-4 comic-card text-center">
+                        <p class="text-gray-300 text-xs font-bold mb-1">الأوسمة المكتسبة</p>
+                        <p id="stat-badges" class="text-2xl font-black text-buttercup">٠</p>
+                    </div>
+                    <div class="bg-townsvilleLight rounded-2xl p-4 comic-card text-center">
+                        <p class="text-gray-300 text-xs font-bold mb-1">دفتر أخطائي</p>
+                        <p id="stat-mistakes" class="text-2xl font-black text-blossom">٠</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- تبويب رحلتي -->
+            <div id="view-map" class="tab-view hidden space-y-6">
+                <div class="text-center max-w-lg mx-auto">
+                    <h2 class="text-2xl sm:text-3xl font-black text-yellow-300 mb-1">خريطة تاونزفيل للمهمات المعيارية</h2>
+                    <p class="text-sm text-gray-200">أكملي مهمات بلوسوم وبابلز وباتركاب والبروفيسور لتتويجك بطلة الصف الرابع</p>
+                </div>
+                <div id="townsville-map-container" class="space-y-5 max-w-2xl mx-auto"></div>
+            </div>
+
+            <!-- تبويب التدريب والتحديات السريعة -->
+            <div id="view-quick" class="tab-view hidden space-y-6">
+                <div class="bg-townsvilleLight rounded-3xl p-6 comic-card text-center space-y-4">
+                    <div class="w-24 h-24 mx-auto" id="quick-mojo-svg"></div>
+                    <h2 class="text-2xl font-black text-white">ساحة التدريب وتحديات موجو جوجو السريعة</h2>
+                    <p class="text-sm text-gray-300 max-w-md mx-auto">مسائل كلامية متعددة الخطوات، محيط ومساحة مركبة، أنماط ضرب وقسمة، ومقارنة كسور متقدمة بمستوى أعلى ونقاط قوة مضاعفة</p>
+                    <label class="inline-flex items-center gap-2 bg-townsvilleDark border-2 border-white/15 px-4 py-2 rounded-2xl cursor-pointer">
+                        <input type="checkbox" id="quick-timer-toggle" checked class="w-4 h-4 accent-mojoPurple">
+                        <span class="text-xs font-black text-yellow-200">تفعيل مؤقت التحدي ٤٥ ثانية لكل سؤال</span>
+                    </label>
+                    <div class="flex flex-wrap justify-center gap-3 pt-2">
+                        <button onclick="startMojoQuickChallenge()" class="bg-mojoPurple text-white font-black py-3.5 px-7 rounded-2xl comic-btn text-base">
+                            ابدئي التحدي المتقدم · ٥٠ XP لكل إجابة
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- تبويب شخصيتي والأوسمة والشهادة -->
+            <div id="view-profile" class="tab-view hidden space-y-6">
+                <div id="printable-certificate" class="bg-townsvilleLight rounded-3xl p-6 sm:p-8 comic-card">
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-6">
+                        <div class="flex flex-col sm:flex-row items-center gap-5 text-center sm:text-right">
+                            <div id="cert-hero-svg" class="w-28 h-28 shrink-0"></div>
+                            <div>
+                                <span id="cert-badge-color-pill" class="inline-block bg-blossom text-white text-xs font-black px-3 py-1 rounded-full border-2 border-[#090A1A] mb-2">
+                                    شهادة إنجاز رسمية
+                                </span>
+                                <h2 id="cert-student-name" class="text-3xl font-black text-white">اسم الطالبة</h2>
+                                <p id="cert-student-meta" class="text-sm text-yellow-300 font-bold mt-1">الصف الرابع · البطلة بلوسوم</p>
+                                <p class="text-xs text-gray-300 mt-2">أتمت تحديات مختبر البروفيسور للاختبارات المعيارية في الرياضيات للصف الرابع</p>
+                                <p class="text-xs text-yellow-200 font-black mt-2">إعداد المعلمة تهاني الزنبقي · مدرسة الموهوبات العلمية بالطائف</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-townsvilleDark border-3 border-yellow-400 rounded-2xl px-6 py-4 text-center min-w-[155px]">
+                            <span class="text-xs text-gray-300 font-bold block">إجمالي نقاط القوة</span>
+                            <span id="cert-xp" class="text-3xl font-black text-yellow-300">٠ XP</span>
+                            <span id="cert-level" class="text-xs font-black text-bubbles block mt-1">المستوى ١</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 flex justify-center sm:justify-end">
+                        <button onclick="openCertificatePrint()" class="bg-yellow-400 text-[#090A1A] font-black text-sm px-6 py-3 rounded-2xl comic-btn">
+                            طباعة شهادة الإنجاز
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-townsvilleLight rounded-3xl p-6 comic-card space-y-5">
+                    <h3 class="text-xl font-black text-white">تخصيص البطلة ولون الشارة</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <p class="text-xs font-black text-yellow-300 mb-3">التبديل بين فتيات القوة</p>
+                            <div class="grid grid-cols-3 gap-2">
+                                <button onclick="changeActiveHero('blossom')" class="bg-townsvilleDark border-2 border-blossom rounded-2xl p-2 text-xs font-black text-blossom">بلوسوم</button>
+                                <button onclick="changeActiveHero('bubbles')" class="bg-townsvilleDark border-2 border-bubbles rounded-2xl p-2 text-xs font-black text-bubbles">بابلز</button>
+                                <button onclick="changeActiveHero('buttercup')" class="bg-townsvilleDark border-2 border-buttercup rounded-2xl p-2 text-xs font-black text-buttercup">باتركاب</button>
+                            </div>
+                        </div>
+                        <div>
+                            <p class="text-xs font-black text-yellow-300 mb-3">تغيير لون الشارة في الشهادة</p>
+                            <div class="flex flex-wrap gap-2">
+                                <button onclick="changeBadgeColor('#FF4D8D')" class="w-9 h-9 rounded-full bg-blossom border-2 border-white"></button>
+                                <button onclick="changeBadgeColor('#38BDF8')" class="w-9 h-9 rounded-full bg-bubbles border-2 border-white"></button>
+                                <button onclick="changeBadgeColor('#22C55E')" class="w-9 h-9 rounded-full bg-buttercup border-2 border-white"></button>
+                                <button onclick="changeBadgeColor('#FACC15')" class="w-9 h-9 rounded-full bg-yellow-400 border-2 border-white"></button>
+                                <button onclick="changeBadgeColor('#A855F7')" class="w-9 h-9 rounded-full bg-purple-500 border-2 border-white"></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-townsvilleLight rounded-3xl p-6 comic-card">
+                    <h3 class="text-xl font-black text-white mb-4">أوسمة فتيات القوة</h3>
+                    <div id="badges-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+                </div>
+            </div>
+
+            <!-- تبويب دفتر أخطائي -->
+            <div id="view-mistakes" class="tab-view hidden space-y-6">
+                <div class="bg-townsvilleLight rounded-3xl p-6 comic-card flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex items-center gap-4">
+                        <div class="w-16 h-16 shrink-0" id="mistakes-prof-svg"></div>
+                        <div>
+                            <h2 class="text-2xl font-black text-white">دفتر أخطائي</h2>
+                            <p class="text-sm text-gray-300">أعيدي حل الأسئلة مع شرح البروفيسور يوتونيوم لكسب نقاط استرداد وإزالتها من الدفتر</p>
+                        </div>
+                    </div>
+                    <span id="mistakes-count-pill" class="bg-rose-500 text-white font-black text-sm px-4 py-2 rounded-2xl border-2 border-[#090A1A] self-start sm:self-auto">٠ أخطاء</span>
+                </div>
+                <div id="mistakes-list-container" class="space-y-4"></div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- واجهة الأسئلة التفاعلية -->
+    <div id="quiz-modal" class="fixed inset-0 bg-townsvilleDark z-40 hidden flex-col overflow-y-auto">
+        <div class="bg-townsvilleLight border-b-4 border-[#090A1A] px-4 py-3.5 sticky top-0 z-10">
+            <div class="max-w-3xl mx-auto flex items-center justify-between gap-3">
+                <button onclick="exitQuiz()" class="bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-black px-4 py-2 rounded-xl border-2 border-[#090A1A]">
+                    عودة للرحلة
+                </button>
+                <div class="text-center">
+                    <h3 id="quiz-title" class="text-sm sm:text-base font-black text-yellow-300">عنوان المهمة</h3>
+                    <div class="flex items-center justify-center gap-2 mt-0.5">
+                        <span id="quiz-level-badge" class="bg-white/10 text-yellow-200 text-[10px] font-black px-2 py-0.5 rounded-full border border-white/20">المستوى: رابع</span>
+                        <span id="quiz-timer-badge" class="hidden bg-rose-500/25 text-rose-200 text-[10px] font-black px-2 py-0.5 rounded-full border border-rose-400/50">٤٥ ث</span>
+                        <p id="quiz-counter" class="text-xs text-gray-300 font-bold">السؤال ١ من ٥</p>
+                    </div>
+                </div>
+                <div class="w-10 h-10" id="quiz-header-hero"></div>
+            </div>
+            <div class="max-w-3xl mx-auto mt-3">
+                <div class="w-full h-3 bg-townsvilleDark rounded-full overflow-hidden border-2 border-[#090A1A]">
+                    <div id="quiz-progress-fill" class="h-full bg-buttercup transition-all duration-300" style="width: 20%"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex-1 max-w-2xl w-full mx-auto px-4 py-6 flex flex-col justify-center">
+            <div class="bg-townsvilleLight rounded-3xl p-6 sm:p-8 comic-card">
+                <h4 id="quiz-question-text" class="text-xl sm:text-2xl font-black text-white leading-relaxed mb-4">نص السؤال</h4>
+                <div id="quiz-visual-container" class="hidden mb-5 flex justify-center"></div>
+                <div id="quiz-options-container" class="space-y-3"></div>
+                <div id="quiz-feedback-box" class="hidden mt-6 p-4 rounded-2xl border-3 border-[#090A1A] flex items-start gap-3">
+                    <div id="quiz-feedback-avatar" class="w-14 h-14 shrink-0"></div>
+                    <div>
+                        <p id="quiz-feedback-title" class="font-black text-base mb-1"></p>
+                        <p id="quiz-explanation-text" class="text-sm text-gray-100 leading-relaxed"></p>
+                    </div>
+                </div>
+                <button id="quiz-next-btn" onclick="nextQuizQuestion()" class="hidden mt-6 w-full py-3.5 px-6 rounded-2xl bg-yellow-400 text-[#090A1A] font-black text-base comic-btn">
+                    السؤال التالي
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة ملخص إنهاء المهمة -->
+    <div id="result-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-townsvilleLight rounded-3xl max-w-md w-full p-7 text-center comic-card">
+            <div id="result-hero-svg" class="w-24 h-24 mx-auto mb-3 animate-float-hero"></div>
+            <h3 id="result-heading" class="text-2xl font-black text-yellow-300 mb-2">تم إنقاذ تاونزفيل</h3>
+            <p id="result-subheading" class="text-sm text-gray-200 mb-5">لقد أتممت المهمة بنجاح مذهل</p>
+            <div class="grid grid-cols-2 gap-3 mb-6">
+                <div class="bg-townsvilleDark rounded-2xl p-3 border-2 border-[#090A1A]">
+                    <span class="text-xs text-gray-300 block">الإجابات الصحيحة</span>
+                    <span id="result-score" class="text-xl font-black text-buttercup">٥ من ٥</span>
+                </div>
+                <div class="bg-townsvilleDark rounded-2xl p-3 border-2 border-[#090A1A]">
+                    <span class="text-xs text-gray-300 block">نقاط القوة المكتسبة</span>
+                    <span id="result-xp-earned" class="text-xl font-black text-yellow-300">١٢٥ XP</span>
+                </div>
+            </div>
+            <button onclick="closeResultModal()" class="w-full py-3.5 rounded-2xl bg-blossom text-white font-black comic-btn">
+                متابعة الرحلة
+            </button>
+        </div>
+    </div>
+
+    <!-- مختبر المعلمة -->
+    <div id="teacher-modal" class="fixed inset-0 bg-townsvilleDark z-50 hidden flex-col overflow-y-auto">
+        <div class="bg-townsvilleLight border-b-4 border-[#090A1A] px-4 py-4 sticky top-0 z-10">
+            <div class="max-w-4xl mx-auto flex items-center justify-between gap-2">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11" id="teacher-header-prof"></div>
+                    <div>
+                        <h2 class="text-lg sm:text-xl font-black text-yellow-300">مختبر المعلمة</h2>
+                        <p class="text-xs text-gray-300">متابعة تقدم بطلات الصف الرابع وإدارة الأسئلة</p>
+                    </div>
+                </div>
+                <button onclick="closeTeacherModal()" class="bg-white/10 hover:bg-white/20 text-white font-black text-xs sm:text-sm px-4 py-2 rounded-xl border-2 border-[#090A1A]">
+                    إغلاق المختبر
+                </button>
+            </div>
+        </div>
+
+        <div class="max-w-4xl w-full mx-auto px-4 py-6 space-y-6">
+            <div class="bg-townsvilleLight rounded-3xl p-6 comic-card">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                    <div>
+                        <h3 class="text-lg font-black text-white">سجل تقدم الطالبات المباشر</h3>
+                        <p id="teacher-students-count" class="text-xs text-gray-300">إجمالي الطالبات</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="syncNowFromTeacher()" class="bg-bubbles text-[#090A1A] text-xs font-black px-4 py-2.5 rounded-xl comic-btn">مزامنة الآن</button>
+                        <button onclick="exportStudentsCSV()" class="bg-buttercup text-[#090A1A] text-xs font-black px-4 py-2.5 rounded-xl comic-btn">تصدير التقرير CSV</button>
+                        <button onclick="resetAllDataConfirm()" class="bg-rose-600 text-white text-xs font-black px-4 py-2.5 rounded-xl comic-btn">مسح البيانات وإعادة الضبط</button>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-right text-sm border-collapse">
+                        <thead>
+                            <tr class="border-b-2 border-white/10 text-yellow-300 text-xs">
+                                <th class="py-3 px-3">اسم الطالبة</th>
+                                <th class="py-3 px-3">الصف</th>
+                                <th class="py-3 px-3">الشخصية</th>
+                                <th class="py-3 px-3">النقاط XP</th>
+                                <th class="py-3 px-3">المحطات المنجزة</th>
+                                <th class="py-3 px-3">الشارات والأخطاء</th>
+                                <th class="py-3 px-3">المصدر</th>
+                            </tr>
+                        </thead>
+                        <tbody id="teacher-students-tbody" class="divide-y divide-white/5 text-gray-100"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="bg-townsvilleLight rounded-3xl p-6 comic-card space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h3 class="text-lg font-black text-yellow-300">لوحة الإعدادات السحابية لمشاركة النتائج</h3>
+                        <p class="text-xs text-gray-300 mt-1">أدخلي إعدادات Firebase Firestore لتفعيل المزامنة اللحظية، وعند عدم إدخالها تبقى المنصة تعمل محليا دون أي توقف</p>
+                    </div>
+                    <span id="teacher-cloud-badge" class="bg-amber-400/20 text-amber-300 border border-amber-400/40 text-xs font-black px-3 py-1.5 rounded-full">
+                        الوضع المحلي الاحتياطي نشط
+                    </span>
+                </div>
+
+                <form id="cloud-config-form" onsubmit="saveCloudConfigFromTeacher(event)" class="space-y-3">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <input type="text" id="cfg-api-key" placeholder="مفتاح الواجهة البرمجية" class="bg-townsvilleDark border-2 border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white">
+                        <input type="text" id="cfg-auth-domain" placeholder="نطاق المصادقة" class="bg-townsvilleDark border-2 border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white">
+                        <input type="text" id="cfg-project-id" placeholder="معرف المشروع" class="bg-townsvilleDark border-2 border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white">
+                        <input type="text" id="cfg-storage-bucket" placeholder="حاوية التخزين" class="bg-townsvilleDark border-2 border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white">
+                        <input type="text" id="cfg-messaging-sender-id" placeholder="معرف المرسل" class="bg-townsvilleDark border-2 border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white">
+                        <input type="text" id="cfg-app-id" placeholder="معرف التطبيق" class="bg-townsvilleDark border-2 border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white">
+                    </div>
+                    <textarea id="cfg-json-paste" rows="3" placeholder="أو الصقي كائن الإعدادات بصيغة JSON هنا" class="w-full bg-townsvilleDark border-2 border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-gray-200"></textarea>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="exportStudentsCSV()" class="bg-buttercup text-[#090A1A] text-xs font-black px-4 py-2.5 rounded-xl comic-btn">تصدير التقرير CSV</button>
+                        <button onclick="resetAllDataConfirm()" class="bg-rose-600 text-white text-xs font-black px-4 py-2.5 rounded-xl comic-btn">مسح البيانات وإعادة الضبط</button>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-right text-sm border-collapse">
+                        <thead>
+                            <tr class="border-b-2 border-white/10 text-yellow-300 text-xs">
+                                <th class="py-3 px-3">اسم الطالبة</th>
+                                <th class="py-3 px-3">الصف</th>
+                                <th class="py-3 px-3">الشخصية</th>
+                                <th class="py-3 px-3">النقاط XP</th>
+                                <th class="py-3 px-3">المحطات المنجزة</th>
+                                <th class="py-3 px-3">الشارات والأخطاء</th>
+                                <th class="py-3 px-3">التخزين</th>
+                            </tr>
+                        </thead>
+                        <tbody id="teacher-students-tbody" class="divide-y divide-white/5 text-gray-100"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="bg-townsvilleLight rounded-3xl p-6 comic-card">
+                <h3 class="text-lg font-black text-bubbles mb-4">إضافة سؤال معياري جديد لأي محطة</h3>
+                <form id="teacher-add-form" onsubmit="handleAddQuestion(event)" class="space-y-4">
+                    <select id="tq-station" class="w-full bg-townsvilleDark border-2 border-white/15 rounded-xl px-4 py-3 text-sm font-bold text-white">
+                        <option value="0">المحطة الأولى: مهمة بلوسوم للقيمة المنزلية والجمع والطرح</option>
+                        <option value="1">المحطة الثانية: مهمة بابلز للضرب والقسمة والعبارات الرياضية</option>
+                        <option value="2">المحطة الثالثة: مهمة باتركاب للكسور والأنماط العددية</option>
+                        <option value="3">المحطة الرابعة: تحدي البروفيسور النهائي في القياس والهندسة والبيانات</option>
+                    </select>
+
+                    <select id="tq-level" class="w-full bg-townsvilleDark border-2 border-white/15 rounded-xl px-4 py-3 text-sm font-bold text-white">
+                        <option value="رابع">مستوى السؤال: رابع</option>
+                        <option value="ثالث">مستوى السؤال: ثالث</option>
+                    </select>
+
+                    <input type="text" id="tq-question" required placeholder="نص السؤال المعياري هنا" class="w-full bg-townsvilleDark border-2 border-white/15 rounded-xl px-4 py-3 text-sm font-bold text-white">
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <input type="text" id="tq-opt-0" required placeholder="الخيار الأول" class="bg-townsvilleDark border-2 border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white">
+                        <input type="text" id="tq-opt-1" required placeholder="الخيار الثاني" class="bg-townsvilleDark border-2 border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white">
+                        <input type="text" id="tq-opt-2" required placeholder="الخيار الثالث" class="bg-townsvilleDark border-2 border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white">
+                        <input type="text" id="tq-opt-3" required placeholder="الخيار الرابع" class="bg-townsvilleDark border-2 border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white">
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <select id="tq-correct" class="bg-townsvilleDark border-2 border-white/15 rounded-xl px-3.5 py-2.5 text-sm font-bold text-white">
+                            <option value="0">الإجابة الصحيحة: الخيار الأول</option>
+                            <option value="1">الإجابة الصحيحة: الخيار الثاني</option>
+                            <option value="2">الإجابة الصحيحة: الخيار الثالث</option>
+                            <option value="3">الإجابة الصحيحة: الخيار الرابع</option>
+                        </select>
+                        <input type="text" id="tq-explanation" required placeholder="شرح البروفيسور المبسط للحل" class="bg-townsvilleDark border-2 border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white">
+                    </div>
+
+                    <button type="submit" class="bg-bubbles text-[#090A1A] font-black py-3 px-6 rounded-2xl comic-btn">
+                        حفظ ونشر السؤال محليا للمحطة
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* =====================================================================
+           ١. أدوات الأرقام العربية الشرقية وتنقية النصوص من الأقواس الهلالية
+           ===================================================================== */
+        function toArabicDigits(val) {
+            const digits = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+            return String(val).replace(/[0-9]/g, d => digits[Number(d)]);
+        }
+
+        function normalizeDigitsToWestern(val) {
+            return String(val).replace(/[٠-٩]/g, d => String(d.charCodeAt(0) - 1632));
+        }
+
+        function cleanText(text) {
+            return toArabicDigits(String(text)).replace(/[()（）]/g, ' ');
+        }
+
+        /* تحويل الكسور والأعداد الكسرية إلى عرض رياضي حقيقي بسط ومقام وخط كسر */
+        function formatMathHtml(text) {
+            let safe = cleanText(text);
+            // تحويل الأعداد الكسرية مثل: ٢ و ١ على ٤ أو ٢ و ١/٤
+            safe = safe.replace(/([٠-٩]+)\s+و\s+([٠-٩]+)\s*(?:على|\/)\s*([٠-٩]+)/g, (_, w, n, d) =>
+                `<span class="math-mixed"><span class="whole">${w}</span><span class="math-frac"><span class="num">${n}</span><span class="den">${d}</span></span></span>`
+            );
+            // تحويل الكسور مثل: ٣ على ٨ أو ٣/٨
+            safe = safe.replace(/([٠-٩]+)\s*(?:على|\/)\s*([٠-٩]+)/g, (_, n, d) =>
+                `<span class="math-frac"><span class="num">${n}</span><span class="den">${d}</span></span>`
+            );
+            return safe;
+        }
+
+        /* رسم شبكة مكعب مفتوح مرقمة لتحديد الوجه المقابل للعدد ٣ */
+        function getCubeNetSvg() {
+            return `
+            <div class="bg-townsvilleDark border-3 border-[#090A1A] rounded-2xl p-4 inline-flex flex-col items-center gap-2">
+                <svg viewBox="0 0 220 170" class="w-48 sm:w-56 h-auto" xmlns="http://www.w3.org/2000/svg">
+                    <!-- الوجه ١ في الأعلى -->
+                    <rect x="70" y="10" width="44" height="44" rx="6" fill="#FF4D8D" stroke="#090A1A" stroke-width="3"/>
+                    <text x="92" y="39" text-anchor="middle" fill="#FFFFFF" font-size="22" font-weight="900">١</text>
+                    <!-- الصف الأوسط: ٢ ، ٣ ، ٤ ، ٥ -->
+                    <rect x="26" y="54" width="44" height="44" rx="6" fill="#38BDF8" stroke="#090A1A" stroke-width="3"/>
+                    <text x="48" y="83" text-anchor="middle" fill="#090A1A" font-size="22" font-weight="900">٢</text>
+                    <rect x="70" y="54" width="44" height="44" rx="6" fill="#FACC15" stroke="#090A1A" stroke-width="3"/>
+                    <text x="92" y="83" text-anchor="middle" fill="#090A1A" font-size="22" font-weight="900">٣</text>
+                    <rect x="114" y="54" width="44" height="44" rx="6" fill="#22C55E" stroke="#090A1A" stroke-width="3"/>
+                    <text x="136" y="83" text-anchor="middle" fill="#090A1A" font-size="22" font-weight="900">٤</text>
+                    <rect x="158" y="54" width="44" height="44" rx="6" fill="#A855F7" stroke="#090A1A" stroke-width="3"/>
+                    <text x="180" y="83" text-anchor="middle" fill="#FFFFFF" font-size="22" font-weight="900">٥</text>
+                    <!-- الوجه ٦ في الأسفل -->
+                    <rect x="70" y="98" width="44" height="44" rx="6" fill="#F97316" stroke="#090A1A" stroke-width="3"/>
+                    <text x="92" y="127" text-anchor="middle" fill="#FFFFFF" font-size="22" font-weight="900">٦</text>
+                </svg>
+                <span class="text-xs text-yellow-200 font-bold">شبكة مكعب مفتوح عند طيها لتكوين مكعب</span>
+            </div>`;
+        }
+
+        function getQuestionVisualHtml(visualKey) {
+            if (visualKey === 'cube_net_3') return getCubeNetSvg();
+            return '';
+        }
+
+        /* =====================================================================
+           ١ مكرر. نظام صوتي تفاعلي محلي بدون إنترنت Web Audio API
+           ===================================================================== */
+        const SoundEngine = {
+            enabled: true,
+            ctx: null,
+            ensureCtx() {
+                if (!this.enabled) return null;
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return null;
+                if (!this.ctx) {
+                    try { this.ctx = new AudioCtx(); } catch (e) { return null; }
+                }
+                if (this.ctx.state === 'suspended') {
+                    this.ctx.resume().catch(() => {});
+                }
+                return this.ctx;
+            },
+            tone(freq, startOffset, duration, type = 'triangle', gainPeak = 0.14, slideTo = null) {
+                const ctx = this.ensureCtx();
+                if (!ctx) return;
+                const now = ctx.currentTime + startOffset;
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, now);
+                if (slideTo) {
+                    osc.frequency.exponentialRampToValueAtTime(slideTo, now + duration);
+                }
+                gain.gain.setValueAtTime(0.0001, now);
+                gain.gain.exponentialRampToValueAtTime(gainPeak, now + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now);
+                osc.stop(now + duration + 0.03);
+            },
+            playLaunch() {
+                this.tone(523.25, 0.00, 0.14, 'triangle', 0.15, 659.25);
+                this.tone(659.25, 0.11, 0.14, 'triangle', 0.15, 783.99);
+                this.tone(1046.5, 0.22, 0.28, 'sine', 0.16, 1318.5);
+            },
+            playTabSwitch() {
+                this.tone(587.33, 0.00, 0.08, 'sine', 0.09, 740.0);
+            },
+            playCorrect() {
+                this.tone(587.33, 0.00, 0.11, 'triangle', 0.16);
+                this.tone(783.99, 0.09, 0.11, 'triangle', 0.16);
+                this.tone(987.77, 0.18, 0.14, 'triangle', 0.17);
+                this.tone(1174.66, 0.28, 0.26, 'sine', 0.18);
+            },
+            playWrong() {
+                this.tone(311.13, 0.00, 0.16, 'sawtooth', 0.11, 246.94);
+                this.tone(220.0, 0.15, 0.24, 'sawtooth', 0.10, 164.81);
+            },
+            playVictory() {
+                const notes = [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5];
+                const times = [0.0, 0.11, 0.22, 0.34, 0.50, 0.62];
+                notes.forEach((n, i) => this.tone(n, times[i], i === notes.length - 1 ? 0.36 : 0.13, 'triangle', 0.16));
+            },
+            playCertificateFanfare() {
+                const melody = [
+                    { f: 523.25, t: 0.00, d: 0.14, type: 'triangle', g: 0.16 },
+                    { f: 659.25, t: 0.10, d: 0.14, type: 'triangle', g: 0.16 },
+                    { f: 783.99, t: 0.20, d: 0.16, type: 'triangle', g: 0.17 },
+                    { f: 1046.50, t: 0.34, d: 0.28, type: 'sine', g: 0.20 },
+                    { f: 1318.51, t: 0.48, d: 0.22, type: 'triangle', g: 0.16 },
+                    { f: 1567.98, t: 0.62, d: 0.42, type: 'sine', g: 0.18 },
+                    { f: 2093.00, t: 0.78, d: 0.35, type: 'sine', g: 0.10 }
+                ];
+                melody.forEach(n => this.tone(n.f, n.t, n.d, n.type, n.g));
+            }
+        };
+
+        function updateSoundButtonLabel() {
+            const btn = document.getElementById('sound-toggle-btn');
+            if (!btn) return;
+            btn.textContent = SoundEngine.enabled ? 'الصوت: مفعل' : 'الصوت: مكتوم';
+            btn.className = SoundEngine.enabled
+                ? 'bg-yellow-400/20 hover:bg-yellow-400/30 text-yellow-200 text-xs font-black px-3 py-1.5 rounded-xl border border-yellow-300/50 transition'
+                : 'bg-white/10 hover:bg-white/20 text-gray-300 text-xs font-black px-3 py-1.5 rounded-xl border border-white/20 transition';
+        }
+
+        function toggleSoundEngine() {
+            SoundEngine.enabled = !SoundEngine.enabled;
+            try { localStorage.setItem('ppg_sound_enabled', SoundEngine.enabled ? '1' : '0'); } catch (e) {}
+            updateSoundButtonLabel();
+            if (SoundEngine.enabled) {
+                SoundEngine.playTabSwitch();
+                showToast('تم تشغيل أصوات فتيات القوة');
+            } else {
+                showToast('تم كتم الصوت مؤقتا');
+            }
+        }
+
+        /* =====================================================================
+           ٢. رسومات SVG للشخصيات
+           ===================================================================== */
+        function getCharacterSvg(id) {
+            if (id === 'blossom') {
+                return `
+                <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M22 50 C15 20, 105 20, 98 50 L102 95 L18 95 Z" fill="#F97316" stroke="#090A1A" stroke-width="3.5"/>
+                    <path d="M60 22 L38 6 L44 30 Z" fill="#EF4444" stroke="#090A1A" stroke-width="3"/>
+                    <path d="M60 22 L82 6 L76 30 Z" fill="#EF4444" stroke="#090A1A" stroke-width="3"/>
+                    <circle cx="60" cy="24" r="6" fill="#EF4444" stroke="#090A1A" stroke-width="2.5"/>
+                    <rect x="40" y="76" width="40" height="34" rx="14" fill="#FF4D8D" stroke="#090A1A" stroke-width="3.5"/>
+                    <rect x="40" y="90" width="40" height="8" fill="#090A1A"/>
+                    <ellipse cx="60" cy="54" rx="31" ry="26" fill="#FDE2C8" stroke="#090A1A" stroke-width="3.5"/>
+                    <path d="M29 52 C32 34, 88 34, 91 52 C75 40, 45 40, 29 52 Z" fill="#F97316" stroke="#090A1A" stroke-width="2.5"/>
+                    <circle cx="47" cy="56" r="10.5" fill="#FFFFFF" stroke="#090A1A" stroke-width="2.5"/>
+                    <circle cx="49" cy="56" r="6.5" fill="#FF4D8D"/>
+                    <circle cx="49" cy="56" r="3" fill="#090A1A"/>
+                    <circle cx="46" cy="53" r="2.2" fill="#FFFFFF"/>
+                    <circle cx="73" cy="56" r="10.5" fill="#FFFFFF" stroke="#090A1A" stroke-width="2.5"/>
+                    <circle cx="71" cy="56" r="6.5" fill="#FF4D8D"/>
+                    <circle cx="71" cy="56" r="3" fill="#090A1A"/>
+                    <circle cx="68" cy="53" r="2.2" fill="#FFFFFF"/>
+                    <path d="M55 68 Q60 73 65 68" fill="none" stroke="#090A1A" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>`;
+            }
+            if (id === 'bubbles') {
+                return `
+                <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="20" cy="48" r="14" fill="#FACC15" stroke="#090A1A" stroke-width="3.5"/>
+                    <circle cx="100" cy="48" r="14" fill="#FACC15" stroke="#090A1A" stroke-width="3.5"/>
+                    <rect x="40" y="76" width="40" height="34" rx="14" fill="#38BDF8" stroke="#090A1A" stroke-width="3.5"/>
+                    <rect x="40" y="90" width="40" height="8" fill="#090A1A"/>
+                    <ellipse cx="60" cy="54" rx="31" ry="26" fill="#FDE2C8" stroke="#090A1A" stroke-width="3.5"/>
+                    <path d="M29 52 C35 24, 85 24, 91 52 C74 36, 46 36, 29 52 Z" fill="#FACC15" stroke="#090A1A" stroke-width="3"/>
+                    <circle cx="47" cy="56" r="10.5" fill="#FFFFFF" stroke="#090A1A" stroke-width="2.5"/>
+                    <circle cx="49" cy="56" r="6.5" fill="#38BDF8"/>
+                    <circle cx="49" cy="56" r="3" fill="#090A1A"/>
+                    <circle cx="46" cy="53" r="2.2" fill="#FFFFFF"/>
+                    <circle cx="73" cy="56" r="10.5" fill="#FFFFFF" stroke="#090A1A" stroke-width="2.5"/>
+                    <circle cx="71" cy="56" r="6.5" fill="#38BDF8"/>
+                    <circle cx="71" cy="56" r="3" fill="#090A1A"/>
+                    <circle cx="68" cy="53" r="2.2" fill="#FFFFFF"/>
+                    <path d="M55 68 Q60 74 65 68" fill="none" stroke="#090A1A" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>`;
+            }
+            if (id === 'buttercup') {
+                return `
+                <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M26 56 C24 22, 96 22, 94 56 L90 74 L30 74 Z" fill="#0F172A" stroke="#090A1A" stroke-width="3.5"/>
+                    <rect x="40" y="76" width="40" height="34" rx="14" fill="#22C55E" stroke="#090A1A" stroke-width="3.5"/>
+                    <rect x="40" y="90" width="40" height="8" fill="#090A1A"/>
+                    <ellipse cx="60" cy="54" rx="31" ry="26" fill="#FDE2C8" stroke="#090A1A" stroke-width="3.5"/>
+                    <path d="M30 48 C40 30, 80 30, 90 48 L60 40 Z" fill="#0F172A" stroke="#090A1A" stroke-width="2.5"/>
+                    <circle cx="47" cy="56" r="10.5" fill="#FFFFFF" stroke="#090A1A" stroke-width="2.5"/>
+                    <circle cx="49" cy="56" r="6.5" fill="#22C55E"/>
+                    <circle cx="49" cy="56" r="3" fill="#090A1A"/>
+                    <circle cx="46" cy="53" r="2.2" fill="#FFFFFF"/>
+                    <circle cx="73" cy="56" r="10.5" fill="#FFFFFF" stroke="#090A1A" stroke-width="2.5"/>
+                    <circle cx="71" cy="56" r="6.5" fill="#22C55E"/>
+                    <circle cx="71" cy="56" r="3" fill="#090A1A"/>
+                    <circle cx="68" cy="53" r="2.2" fill="#FFFFFF"/>
+                    <path d="M54 69 L66 67" stroke="#090A1A" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>`;
+            }
+            if (id === 'professor') {
+                return `
+                <svg viewBox="0 0 160 190" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M116 96 L142 62 L134 40 L146 34 L154 54 L146 30 L156 26 L160 52 L156 72 L128 108 Z" fill="#FFFFFF" stroke="#090A1A" stroke-width="3.5" stroke-linejoin="round"/>
+                    <path d="M134 40 L126 32 L132 22 L140 32 L144 20 L152 24 L146 36 L154 44 L142 52 Z" fill="#FDE2C8" stroke="#090A1A" stroke-width="3" stroke-linejoin="round"/>
+                    <rect x="131" y="54" width="15" height="7" transform="rotate(38 131 54)" fill="#FFFFFF" stroke="#090A1A" stroke-width="2.5"/>
+                    <path d="M44 96 L18 114 L38 124 L52 118" fill="#FFFFFF" stroke="#090A1A" stroke-width="3.5" stroke-linejoin="round"/>
+                    <path d="M44 114 L34 114 L34 128 L46 128 L46 121 L40 121" fill="#FDE2C8" stroke="#090A1A" stroke-width="3" stroke-linejoin="round"/>
+                    <rect x="64" y="162" width="32" height="18" fill="#090A1A" stroke="#090A1A" stroke-width="2.5"/>
+                    <path d="M64 176 L44 188 L72 184 L80 176 L88 184 L116 188 L96 176 Z" fill="#090A1A" stroke="#090A1A" stroke-width="2.5" stroke-linejoin="round"/>
+                    <path d="M52 84 L108 84 L118 98 L116 164 L44 164 L42 98 Z" fill="#FFFFFF" stroke="#090A1A" stroke-width="3.8" stroke-linejoin="round"/>
+                    <path d="M64 84 L80 108 L96 84" fill="#FFFFFF" stroke="#090A1A" stroke-width="3" stroke-linejoin="round"/>
+                    <polygon points="80,88 74,97 80,106 86,97" fill="#090A1A"/>
+                    <polygon points="80,106 72,126 80,136 88,126" fill="#090A1A"/>
+                    <path d="M88 108 L108 108 L108 112 L88 112 Z" fill="#090A1A"/>
+                    <rect x="92" y="96" width="4" height="18" fill="#090A1A"/>
+                    <rect x="99" y="102" width="4" height="12" fill="#090A1A"/>
+                    <path d="M94 114 L94 122" stroke="#090A1A" stroke-width="2.5" stroke-linecap="round"/>
+                    <path d="M56 26 L104 26 L104 86 L56 86 Z" fill="#FDE2C8" stroke="#090A1A" stroke-width="3.8" stroke-linejoin="round"/>
+                    <path d="M54 34 L54 6 L106 6 L106 34 L94 20 L80 28 L66 20 Z" fill="#090A1A" stroke="#090A1A" stroke-width="3" stroke-linejoin="round"/>
+                    <path d="M56 36 L49 36 L49 48 L56 48" fill="#FDE2C8" stroke="#090A1A" stroke-width="3" stroke-linejoin="round"/>
+                    <path d="M104 36 L111 36 L111 48 L104 48" fill="#FDE2C8" stroke="#090A1A" stroke-width="3" stroke-linejoin="round"/>
+                    <path d="M62 32 Q69 27 76 32" fill="none" stroke="#090A1A" stroke-width="3.2" stroke-linecap="round"/>
+                    <path d="M84 32 Q91 27 98 32" fill="none" stroke="#090A1A" stroke-width="3.2" stroke-linecap="round"/>
+                    <ellipse cx="69" cy="43" rx="6.5" ry="10.5" fill="#FFFFFF" stroke="#090A1A" stroke-width="2.8"/>
+                    <ellipse cx="70" cy="44" rx="2.6" ry="5.5" fill="#090A1A"/>
+                    <ellipse cx="91" cy="43" rx="6.5" ry="10.5" fill="#FFFFFF" stroke="#090A1A" stroke-width="2.8"/>
+                    <ellipse cx="90" cy="44" rx="2.6" ry="5.5" fill="#090A1A"/>
+                    <path d="M82 32 L82 62 L73 62" fill="none" stroke="#090A1A" stroke-width="3.4" stroke-linecap="square" stroke-linejoin="miter"/>
+                    <path d="M73 62 L63 66 Q66 80 78 76 L73 62 Z" fill="#090A1A" stroke="#090A1A" stroke-width="2.2" stroke-linejoin="round"/>
+                    <path d="M67 68 Q71 74 75 72" fill="#FDE2C8"/>
+                </svg>`;
+            }
+            return `
+            <svg viewBox="0 0 160 140" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <path d="M72 48 C58 26, 40 20, 22 24 C36 28, 34 38, 18 46 C32 48, 30 60, 12 64 C28 66, 28 74, 8 78 C30 82, 46 102, 78 104 L92 64 Z" fill="#4A3B52" stroke="#090A1A" stroke-width="3.2" stroke-linejoin="round"/>
+                <path d="M62 72 Q42 74 26 70" fill="none" stroke="#090A1A" stroke-width="2" stroke-linecap="round"/>
+                <path d="M66 64 L54 58 L70 76 Z" fill="#2A4D77" stroke="#090A1A" stroke-width="2.5" stroke-linejoin="round"/>
+                <path d="M126 64 L138 58 L122 76 Z" fill="#2A4D77" stroke="#090A1A" stroke-width="2.5" stroke-linejoin="round"/>
+                <path d="M74 68 C62 76, 58 96, 62 114 L74 114 C72 100, 74 88, 82 78 Z" fill="#090A1A" stroke="#090A1A" stroke-width="2.5" stroke-linejoin="round"/>
+                <path d="M118 68 C130 76, 134 96, 130 114 L118 114 C120 100, 118 88, 110 78 Z" fill="#090A1A" stroke="#090A1A" stroke-width="2.5" stroke-linejoin="round"/>
+                <path d="M56 108 L76 106 L74 118 C68 122, 60 122, 54 118 Z" fill="#FFFFFF" stroke="#090A1A" stroke-width="2.8" stroke-linejoin="round"/>
+                <path d="M62 114 Q65 124 72 122" fill="none" stroke="#090A1A" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M136 108 L116 106 L118 118 C124 122, 132 122, 138 118 Z" fill="#FFFFFF" stroke="#090A1A" stroke-width="2.8" stroke-linejoin="round"/>
+                <path d="M130 114 Q127 124 120 122" fill="none" stroke="#090A1A" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M74 74 L118 74 L110 108 L82 108 Z" fill="#2A4D77" stroke="#090A1A" stroke-width="3" stroke-linejoin="round"/>
+                <rect x="81" y="96" width="30" height="8" fill="#FFFFFF" stroke="#090A1A" stroke-width="2.4"/>
+                <polygon points="90,96 102,96 96,104" fill="#4A3B52" stroke="#090A1A" stroke-width="1.8"/>
+                <path d="M84 108 L74 128 L92 120 L96 128 L100 120 L118 128 L108 108 Z" fill="#FFFFFF" stroke="#090A1A" stroke-width="2.8" stroke-linejoin="round"/>
+                <ellipse cx="69" cy="64" rx="8" ry="11" fill="#A3D91E" stroke="#090A1A" stroke-width="3"/>
+                <path d="M67 59 Q72 62 67 67" fill="none" stroke="#090A1A" stroke-width="2" stroke-linecap="round"/>
+                <ellipse cx="123" cy="64" rx="8" ry="11" fill="#A3D91E" stroke="#090A1A" stroke-width="3"/>
+                <path d="M125 59 Q120 62 125 67" fill="none" stroke="#090A1A" stroke-width="2" stroke-linecap="round"/>
+                <ellipse cx="96" cy="65" rx="23" ry="22" fill="#090A1A" stroke="#090A1A" stroke-width="2"/>
+                <path d="M77 56 C77 48, 92 48, 96 58 C100 48, 115 48, 115 56 C115 68, 110 72, 108 75 C108 83, 103 88, 96 88 C89 88, 84 83, 84 75 C82 72, 77 68, 77 56 Z" fill="#A3D91E" stroke="#090A1A" stroke-width="2.5" stroke-linejoin="round"/>
+                <ellipse cx="87" cy="61" rx="7" ry="5.5" transform="rotate(14 87 61)" fill="#F9A8B8" stroke="#090A1A" stroke-width="2.2"/>
+                <ellipse cx="88" cy="61" rx="1.6" ry="3.8" fill="#090A1A"/>
+                <ellipse cx="105" cy="61" rx="7" ry="5.5" transform="rotate(-14 105 61)" fill="#F9A8B8" stroke="#090A1A" stroke-width="2.2"/>
+                <ellipse cx="104" cy="61" rx="1.6" ry="3.8" fill="#090A1A"/>
+                <path d="M93 69 Q96 67 99 69" fill="none" stroke="#090A1A" stroke-width="2" stroke-linecap="round"/>
+                <path d="M85 81 Q96 71 107 81 Q96 79 85 81 Z" fill="#090A1A" stroke="#090A1A" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M88 78 L90 74 L92 77 L95 73 L97 77 L100 73 L102 77 L104 75 L105 79" fill="#FFFFFF" stroke="#090A1A" stroke-width="1.2" stroke-linejoin="round"/>
+                <path d="M72 48 L72 26 C72 6, 120 6, 120 26 L120 48 Z" fill="#FFFFFF" stroke="#090A1A" stroke-width="3.2" stroke-linejoin="round"/>
+                <path d="M72 24 C84 22, 92 16, 96 10 C100 16, 108 22, 120 24" fill="none" stroke="#4A3B52" stroke-width="3.2" stroke-linecap="round"/>
+                <path d="M72 34 C86 32, 94 26, 96 18 C98 26, 106 32, 120 34" fill="none" stroke="#4A3B52" stroke-width="3.2" stroke-linecap="round"/>
+                <path d="M72 43 C86 41, 93 36, 96 29 C99 36, 106 41, 120 43" fill="none" stroke="#4A3B52" stroke-width="3.2" stroke-linecap="round"/>
+                <path d="M82 14 C82 22, 82 28, 78 36" fill="none" stroke="#4A3B52" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M110 14 C110 22, 110 28, 114 36" fill="none" stroke="#4A3B52" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M69 44 L90 44 L96 36 L102 44 L123 44 L123 53 L69 53 Z" fill="#8FA8C8" stroke="#090A1A" stroke-width="3" stroke-linejoin="round"/>
+                <ellipse cx="81" cy="48.5" rx="3.4" ry="2.2" fill="#4A3B52" stroke="#090A1A" stroke-width="1.6"/>
+                <ellipse cx="96" cy="48.5" rx="3.8" ry="2.4" fill="#4A3B52" stroke="#090A1A" stroke-width="1.6"/>
+                <ellipse cx="111" cy="48.5" rx="3.4" ry="2.2" fill="#4A3B52" stroke="#090A1A" stroke-width="1.6"/>
+            </svg>`;
+        }
+
+        const HERO_META = {
+            blossom: { name: 'بلوسوم', color: '#FF4D8D', quote: 'بالتفكير الذكي والتركيز سنحل كل مسألة بدقة' },
+            bubbles: { name: 'بابلز', color: '#38BDF8', quote: 'الرياضيات ممتعة وجميلة مثل قوس قزح في تاونزفيل' },
+            buttercup: { name: 'باتركاب', color: '#22C55E', quote: 'هيا بنا نحطم الأرقام القياسية ونفوز على موجو جوجو' }
+        };
+
+        /* =====================================================================
+           ٣. المحطات والأوسمة وبنك الأسئلة
+           ===================================================================== */
+        const STATIONS = [
+            { id: 0, hero: 'blossom', color: '#FF4D8D', title: 'المحطة الأولى: مهمة بلوسوم للقيمة المنزلية والجمع والطرح', desc: 'الأعداد ضمن الملايين والتقريب والمقارنة والجمع والطرح' },
+            { id: 1, hero: 'bubbles', color: '#38BDF8', title: 'المحطة الثانية: مهمة بابلز للضرب والقسمة والعبارات الرياضية', desc: 'حقائق الضرب والقسمة وترتيب العمليات والعبارات العددية' },
+            { id: 2, hero: 'buttercup', color: '#22C55E', title: 'المحطة الثالثة: مهمة باتركاب للكسور والأنماط العددية', desc: 'الكسور الاعتيادية والعشرية واكتشاف الأنماط' },
+            { id: 3, hero: 'professor', color: '#FACC15', title: 'المحطة الرابعة: تحدي البروفيسور النهائي في القياس والهندسة والبيانات', desc: 'المحيط والمساحة والزوايا والأشكال ثلاثية الأبعاد وقراءة البيانات' }
+        ];
+
+        const BADGES_CONFIG = [
+            { id: 'b_blossom', title: 'وسام ذكاء بلوسوم', desc: 'إتمام المحطة الأولى للقيمة المنزلية والجمع والطرح', hero: 'blossom' },
+            { id: 'b_bubbles', title: 'وسام سرعة بابلز', desc: 'إتمام المحطة الثانية للضرب والقسمة والعبارات الرياضية', hero: 'bubbles' },
+            { id: 'b_buttercup', title: 'وسام شجاعة باتركاب', desc: 'إتمام المحطة الثالثة للكسور والأنماط العددية', hero: 'buttercup' },
+            { id: 'b_professor', title: 'وسام بطلة مختبر البروفيسور', desc: 'إتمام جميع المحطات الأربع في مدينة تاونزفيل', hero: 'professor' }
+        ];
+
+        const DEFAULT_QUESTIONS = [
+            { id: 'q0_1', station: 0, level: 'رابع', q: 'ما القيمة المنزلية للرقم ٧ في العدد ٤٧٢٥١٠ ؟', opts: ['٧٠٠٠', '٧٠٠٠٠', '٧٠٠٠٠٠', '٧٠٠'], ans: 1, exp: 'الرقم ٧ يقع في منزلة عشرات الألوف لذا قيمته المنزلية ٧٠٠٠٠.' },
+            { id: 'q0_2', station: 0, level: 'رابع', q: 'عند تقريب العدد ٣٤٨٢٠ إلى أقرب ألف يكون الناتج ؟', opts: ['٣٥٠٠٠', '٣٤٠٠٠', '٣٤٨٠٠', '٣٠٠٠٠'], ans: 0, exp: 'منزلة المئات هي ٨ وهي أكبر من ٤ فنقرب إلى ٣٥٠٠٠.' },
+            { id: 'q0_3', station: 0, level: 'رابع', q: 'ما العدد الأكبر بين الأعداد التالية ؟', opts: ['١٢٤٩٩٩', '١٢٥٣٤٠', '١٢٥٤٣٠', '١٢٥٠٩٩'], ans: 2, exp: 'بمقارنة المنازل من اليسار نجد المئات في ١٢٥٤٣٠ هي ٤ وهي الأكبر.' },
+            { id: 'q0_4', station: 0, level: 'رابع', q: 'في مكتبة المدرسة ٣٢٥٠ كتابا وأضيف إليها ١٧٥٠ كتابا، كم المجموع ؟', opts: ['٤٩٠٠ كتاب', '٤٨٠٠ كتاب', '٥١٠٠ كتاب', '٥٠٠٠ كتاب'], ans: 3, exp: 'نجمع ٣٢٥٠ مع ١٧٥٠ ليكون المجموع ٥٠٠٠ كتاب.' },
+            { id: 'q0_5', station: 0, level: 'رابع', q: 'ما ناتج طرح العدد ٤٥٠٠ ناقص ١٨٠٠ ؟', opts: ['٢٧٠٠', '٢٦٠٠', '٣٧٠٠', '٢٨٠٠'], ans: 0, exp: 'نطرح ٤٥ ناقص ١٨ يساوي ٢٧ ثم نضع الصفرين ليكون الناتج ٢٧٠٠.' },
+            { id: 'q0_6', station: 0, level: 'ثالث', q: 'ما القيمة المنزلية للرقم ٨ في العدد ٨٤٢ ؟', opts: ['٨', '٨٠', '٨٠٠٠', '٨٠٠'], ans: 3, exp: 'الرقم ٨ يقع في منزلة المئات فقيمته ٨٠٠.' },
+            { id: 'q0_7', station: 0, level: 'ثالث', q: 'قربي العدد ٢٧٤ إلى أقرب عشرة ؟', opts: ['٢٨٠', '٢٧٠', '٢٠٠', '٣٠٠'], ans: 1, exp: 'منزلة الآحاد ٤ أصغر من ٥ فتبقى العشرات كما هي ٢٧٠.' },
+            { id: 'q0_8', station: 0, level: 'رابع', q: 'اكتبي العدد ستمائة وأربعة عشر ألفا وثلاثمائة بالصيغة القياسية ؟', opts: ['٦١٤٠٠٠', '٦٤١٣٠٠', '٦١٤٣٠٠', '٦٠٤٣٠٠'], ans: 2, exp: 'نكتب ٦١٤ في دورة الألوف و٣٠٠ في دورة الواحدات فيكون ٦١٤٣٠٠.' },
+            { id: 'q0_9', station: 0, level: 'رابع', q: 'ما العدد الذي يزيد بمقدار ١٠٠٠ عن العدد ٨٩٤٥٠ ؟', opts: ['٨٩٥٥٠', '٩٩٤٥٠', '٩٠٤٥٠', '٨٨٤٥٠'], ans: 2, exp: 'بإضافة ١٠٠٠ إلى منزلة الألوف يصبح العدد ٩٠٤٥٠.' },
+            { id: 'q0_10', station: 0, level: 'رابع', q: 'في مسابقة مدرسية جمعت الصف الرابع ٤٢٥٠ نقطة وجمعت الصف الخامس ٣٨٥٠ نقطة، ما الفرق بينهما ؟', opts: ['٤٠٠ نقطة', '٥٠٠ نقطة', '٦٠٠ نقطة', '٣٠٠ نقطة'], ans: 0, exp: 'نطرح ٤٢٥٠ ناقص ٣٨٥٠ يساوي ٤٠٠ نقطة.' },
+
+            { id: 'q1_1', station: 1, level: 'رابع', q: 'ما ناتج ضرب ٣٠ في ٤٠٠ ذهنيا ؟', opts: ['١٢٠٠', '١٢٠٠٠٠', '١٢٠٠٠', '٧٠٠'], ans: 2, exp: 'نضرب ٣ في ٤ يساوي ١٢ ثم نضع ثلاثة أصفار فيكون ١٢٠٠٠.' },
+            { id: 'q1_2', station: 1, level: 'رابع', q: 'وزعت معلمة ٧٢ قلما بالتساوي على ٩ طالبات، كم قلما نصيب كل طالبة ؟', opts: ['٨ أقلام', '٧ أقلام', '٩ أقلام', '٦ أقلام'], ans: 0, exp: 'لأن ٨ ضرب ٩ يساوي ٧٢ فإن نصيب كل طالبة ٨ أقلام.' },
+            { id: 'q1_3', station: 1, level: 'رابع', q: 'ما قيمة العبارة العددية ١٢ زائد ٣ ضرب ٤ ؟', opts: ['٦٠', '١٩', '٢٤', '٣٦'], ans: 2, exp: 'نبدأ بالضرب أولا: ٣ ضرب ٤ يساوي ١٢ ثم نجمع ١٢ زائد ١٢ يساوي ٢٤.' },
+            { id: 'q1_4', station: 1, level: 'رابع', q: 'في كل حافلة ٢٥ طالبة، فكم طالبة في ٤ حافلات ؟', opts: ['٧٥ طالبة', '٩٠ طالبة', '١٢٥ طالبة', '١٠٠ طالبة'], ans: 3, exp: 'نضرب ٢٥ في ٤ فيكون الناتج ١٠٠ طالبة.' },
+            { id: 'q1_5', station: 1, level: 'رابع', q: 'ما العدد الذي إذا قسمناه على ٦ كان الناتج ٧ والباقي ٢ ؟', opts: ['٤٤', '٤٢', '٤٠', '٤٦'], ans: 0, exp: 'نضرب ٦ في ٧ يساوي ٤٢ ثم نضيف الباقي ٢ ليصبح ٤٤.' },
+            { id: 'q1_6', station: 1, level: 'ثالث', q: 'ما ناتج ضرب ٥ في ٦ ؟', opts: ['٢٥', '٣٥', '٣٠', '٤٠'], ans: 2, exp: 'العد بالخمسات ٦ مرات يساوي ٣٠.' },
+            { id: 'q1_7', station: 1, level: 'رابع', q: 'ما ناتج ضرب ١٤ في ٣ ؟', opts: ['٣٢', '٤٢', '٣٨', '٤٨'], ans: 1, exp: 'نضرب ١٠ في ٣ يساوي ٣٠ و٤ في ٣ يساوي ١٢ والمجموع ٤٢.' },
+            { id: 'q1_8', station: 1, level: 'رابع', q: 'ما ناتج قسمة ٩٦ على ٤ ؟', opts: ['٢٢', '٢٦', '٢٨', '٢٤'], ans: 3, exp: 'نقسم ٨٠ على ٤ يساوي ٢٠ و١٦ على ٤ يساوي ٤ والمجموع ٢٤.' },
+            { id: 'q1_9', station: 1, level: 'رابع', q: 'أي عبارة تمثل ضرب عدد في ٨ ثم طرح ٢ ؟', opts: ['٨ س ناقص ٢', 'س زائد ٨ ناقص ٢', '٨ قسمة س ناقص ٢', '٢ ناقص ٨ س'], ans: 0, exp: 'ضرب العدد في ٨ يكتب ٨ س ثم نطرح ٢ فتصبح ٨ س ناقص ٢.' },
+            { id: 'q1_10', station: 1, level: 'ثالث', q: 'كم مجموعة من ٧ توجد في العدد ٥٦ ؟', opts: ['٦ مجموعات', '٨ مجموعات', '٩ مجموعات', '٧ مجموعات'], ans: 1, exp: 'لأن ٨ ضرب ٧ يساوي ٥٦ فإن هناك ٨ مجموعات.' },
+
+            { id: 'q2_1', station: 2, level: 'رابع', q: 'أي الكسور التالية يكافئ الكسر نصف ؟', opts: ['٢ على ٦', '٤ على ٦', '٣ على ٦', '١ على ٤'], ans: 2, exp: 'لأن البسط ٣ هو نصف المقام ٦ فإن الكسر ٣ على ٦ يكافئ النصف.' },
+            { id: 'q2_2', station: 2, level: 'رابع', q: 'ما ناتج جمع ٣ على ٨ زائد ٢ على ٨ ؟', opts: ['٥ على ٨', '٥ على ١٦', '١ على ٨', '٦ على ٨'], ans: 0, exp: 'نجمع البسطين ٣ زائد ٢ يساوي ٥ ويبقى المقام ٨ كما هو.' },
+            { id: 'q2_3', station: 2, level: 'رابع', q: 'كيف يكتب الكسر العشري ثلاثة من عشرة بالأرقام ؟', opts: ['٣،٠', '٠،٠٣', '٠،٣', '١،٣'], ans: 2, exp: 'نضع الرقم ٣ في أول منزلة بعد الفاصلة العشرية هكذا ٠،٣.' },
+            { id: 'q2_4', station: 2, level: 'رابع', q: 'أي الأعداد العشرية التالية هو الأكبر قيمة ؟', opts: ['٢،٠٩', '٢،٣٥', '٢،١٩', '٢،٤'], ans: 3, exp: 'منزلة الأعشار في ٢،٤ هي ٤ وهي الأكبر مقارنة بالبقية.' },
+            { id: 'q2_5', station: 2, level: 'رابع', q: 'ما العدد التالي في النمط ٥ ، ١٠ ، ٢٠ ، ٤٠ ، ؟', opts: ['٨٠', '٥٠', '٦٠', '٧٠'], ans: 0, exp: 'النمط يضاعف العدد في كل خطوة: ٤٠ ضرب ٢ يساوي ٨٠.' },
+            { id: 'q2_6', station: 2, level: 'ثالث', q: 'ما الكسر الذي يمثل الجزء المظلل في شكل مقسم إلى ٤ أجزاء متساوية منها ٣ مظللة ؟', opts: ['١ على ٤', '٢ على ٤', '٣ على ٤', '٤ على ٣'], ans: 2, exp: 'البسط ٣ لعدد الأجزاء المظللة والمقام ٤ لعدد الأجزاء الكلية.' },
+            { id: 'q2_7', station: 2, level: 'رابع', q: 'ما الكسر المكافئ للكسر ٢ على ٣ عند ضرب حدي الكسر في ٣ ؟', opts: ['٥ على ٦', '٦ على ٩', '٤ على ٩', '٦ على ١٢'], ans: 1, exp: 'نضرب البسط ٢ في ٣ يساوي ٦ والمقام ٣ في ٣ يساوي ٩ فيكون الكسر ٦ على ٩.' },
+            { id: 'q2_8', station: 2, level: 'رابع', q: 'أي الكسور التالية يكافئ الكسر ٣ على ٤ ؟', opts: ['٤ على ٨', '٩ على ١٦', '٥ على ٨', '٦ على ٨'], ans: 3, exp: 'بضرب بسط ومقام ٣ على ٤ في ٢ نحصل على الكسر المكافئ ٦ على ٨.' },
+            { id: 'q2_9', station: 2, level: 'رابع', q: 'أكملي العدد الناقص ليكون الكسران متكافئين: ١ على ٥ يساوي ؟ على ١٥ ؟', opts: ['٣', '٢', '٥', '٤'], ans: 0, exp: 'المقام ٥ أصبح ١٥ بالضرب في ٣ لذا نضرب البسط ١ في ٣ فيساوي ٣.' },
+            { id: 'q2_10', station: 2, level: 'رابع', q: 'ما الكسر المكافئ للكسر ٤ على ١٠ في أبسط صورة ؟', opts: ['١ على ٥', '٢ على ٥', '٣ على ٥', '٤ على ٥'], ans: 1, exp: 'بقسمة البسط والمقام على ٢ نحصل على الكسر المكافئ ٢ على ٥.' },
+            { id: 'q2_11', station: 2, level: 'رابع', q: 'أكملت ريم قراءة ٦ على ٩ من كتاب، أي كسر يكافئ ما قرأته ؟', opts: ['١ على ٣', '٣ على ٤', '٢ على ٣', '٤ على ٥'], ans: 2, exp: 'بقسمة البسط والمقام على ٣ نحصل على الكسر المكافئ ٢ على ٣.' },
+
+            { id: 'q3_1', station: 3, level: 'رابع', q: 'مربع طول ضلعه ٥ أمتار، ما مساحته ؟', opts: ['٢٠ مترا مربعا', '١٠ أمتار مربعة', '١٥ مترا مربعا', '٢٥ مترا مربعا'], ans: 3, exp: 'مساحة المربع تساوي طول الضلع ضرب نفسه: ٥ ضرب ٥ يساوي ٢٥ مترا مربعا.' },
+            { id: 'q3_2', station: 3, level: 'رابع', q: 'مستطيل طوله ٨ سنتيمترات وعرضه ٣ سنتيمترات، فكم يبلغ محيطه ؟', opts: ['٢٢ سنتيمترا', '١١ سنتيمترا', '٢٤ سنتيمترا', '١٦ سنتيمترا'], ans: 0, exp: 'نجمع الأطوال الأربعة: ٨ زائد ٣ زائد ٨ زائد ٣ يساوي ٢٢ سنتيمترا.' },
+            { id: 'q3_3', station: 3, level: 'رابع', q: 'ما نوع الزاوية التي قياسها أكبر من ٩٠ درجة وأقل من ١٨٠ درجة ؟', opts: ['زاوية حادة', 'زاوية قائمة', 'زاوية منفرجة', 'زاوية مستقيمة'], ans: 2, exp: 'الزاوية المنفرجة قياسها أكبر من ٩٠ درجة وأقل من ١٨٠ درجة.' },
+            { id: 'q3_4', station: 3, level: 'رابع', q: 'كم مترا يوجد في ٣ كيلومترات ؟', opts: ['٣٠ مترا', '٣٠٠٠ متر', '٣٠٠ متر', '٣٠٠٠٠ متر'], ans: 1, exp: 'الكيلومتر الواحد يساوي ١٠٠٠ متر، لذا ٣ كيلومترات تساوي ٣٠٠٠ متر.' },
+            { id: 'q3_5', station: 3, level: 'رابع', q: 'إذا فضلت ١٠ طالبات التفاح و ١٥ الموز و ٥ البرتقال، فما إجمالي الطالبات ؟', opts: ['٢٥ طالبة', '٣٥ طالبة', '٢٠ طالبة', '٣٠ طالبة'], ans: 3, exp: 'نجمع ١٠ زائد ١٥ زائد ٥ فيكون الإجمالي ٣٠ طالبة.' },
+            { id: 'q3_6', station: 3, level: 'ثالث', q: 'كم عدد رؤوس المثلث ؟', opts: ['٣', '٢', '٤', '٥'], ans: 0, exp: 'المثلث له ٣ أضلاع و٣ رؤوس.' },
+            { id: 'q3_7', station: 3, level: 'ثالث', q: 'أي مجسم مما يلي ليس له أوجه أو أحرف أو رؤوس ؟', opts: ['المكعب', 'الهرم', 'الكرة', 'المنشور'], ans: 2, exp: 'الكرة سطحها منحني بالكامل وليس لها أوجه أو أحرف أو رؤوس.' },
+            { id: 'q3_8', station: 3, level: 'ثالث', q: 'كم عدد أوجه المكعب ورؤوسه وأحرفه على الترتيب ؟', opts: ['٤ أوجه و٦ رؤوس و٨ أحرف', '٦ أوجه و٨ رؤوس و١٢ حرفا', '٦ أوجه و٦ رؤوس و١٠ أحرف', '٨ أوجه و٦ رؤوس و١٢ حرفا'], ans: 1, exp: 'للمكعب ٦ أوجه مربعة متطابقة و٨ رؤوس و١٢ حرفا.' },
+            { id: 'q3_9', station: 3, level: 'ثالث', q: 'ما المجسم الذي جميع أوجهه مستطيلة الشكل وله ٦ أوجه و٨ رؤوس و١٢ حرفا ؟', opts: ['الأسطوانة', 'المخروط', 'الكرة', 'متوازي المستطيلات'], ans: 3, exp: 'متوازي المستطيلات يتميز بأن جميع أوجهه مستطيلة وله ٦ أوجه و٨ رؤوس و١٢ حرفا.' },
+            { id: 'q3_10', station: 3, level: 'رابع', q: 'مستطيل طوله ١٠ سم وعرضه ٦ سم، ما محيطه ؟', opts: ['٣٢ سم', '١٦ سم', '٦٠ سم', '٢٠ سم'], ans: 0, exp: 'محيط المستطيل يساوي ٢ ضرب الطول زائد العرض: ٢ ضرب ١٦ يساوي ٣٢ سم.' },
+            { id: 'q3_11', station: 3, level: 'ثالث', q: 'مستطيل أطوال أضلاعه ٤ سم و ٢ سم و ٤ سم و ٢ سم، ما محيطه ؟', opts: ['٨ سم', '١٠ سم', '١٢ سم', '١٤ سم'], ans: 2, exp: 'محيط الشكل يساوي مجموع أطوال أضلاعه: ٤ زائد ٢ زائد ٤ زائد ٢ يساوي ١٢ سم.' },
+            { id: 'q3_12', station: 3, level: 'رابع', visual: 'cube_net_3', q: 'في شبكة المكعب المفتوح الظاهرة أمامك، إذا تم إغلاقها لتكوين مكعب، فما الوجه المقابل للعدد ٣ ؟', opts: ['١', '٤', '٥', '٦'], ans: 2, exp: 'في الصف الأفقي للأوجه ٢ و ٣ و ٤ و ٥ يكون الوجه ٣ مقابلا للوجه ٥ لأن بينهما وجها واحدا هو ٤.' }
+        ];
+
+        const QUICK_CHALLENGE_QUESTIONS = [
+            { id: 'adv_1', station: 1, level: 'رابع', q: 'اشترت سارة ٣ علب أقلام في كل علبة ١٢ قلما، ثم أعطت أختها ٨ أقلام ووزعت الباقي بالتساوي على ٤ طالبات، كم قلما أخذت كل طالبة ؟', opts: ['٦ أقلام', '٧ أقلام', '٨ أقلام', '٩ أقلام'], ans: 1, exp: 'إجمالي الأقلام ٣ ضرب ١٢ يساوي ٣٦، وبعد طرح ٨ يتبقى ٢٨، ثم ٢٨ قسمة ٤ يساوي ٧ أقلام لكل طالبة.' },
+            { id: 'adv_2', station: 3, level: 'رابع', q: 'حديقة على شكل حرف L مكونة من مستطيلين: الأول طوله ٨ م وعرضه ٣ م، والثاني طوله ٥ م وعرضه ٤ م، ما المساحة الكلية للحديقة ؟', opts: ['٤٠ مترا مربعا', '٤٤ مترا مربعا', '٣٨ مترا مربعا', '٤٨ مترا مربعا'], ans: 1, exp: 'مساحة الأول ٨ ضرب ٣ يساوي ٢٤، ومساحة الثاني ٥ ضرب ٤ يساوي ٢٠، والمجموع ٢٤ زائد ٢٠ يساوي ٤٤ مترا مربعا.' },
+            { id: 'adv_3', station: 2, level: 'رابع', q: 'أي الكسور التالية مرتبة من الأصغر إلى الأكبر ترتيبا صحيحا ؟', opts: ['٣ على ٨ ، ١ على ٢ ، ٥ على ٦', '٥ على ٦ ، ١ على ٢ ، ٣ على ٨', '١ على ٢ ، ٣ على ٨ ، ٥ على ٦', '٣ على ٨ ، ٥ على ٦ ، ١ على ٢'], ans: 0, exp: 'نصف يساوي ٤ على ٨، لذا ٣ على ٨ أصغر من ١ على ٢، والكسر ٥ على ٦ أكبر من النصف بكثير.' },
+            { id: 'adv_4', station: 1, level: 'رابع', q: 'في نمط عددي نضرب في ٣ ثم نقسم على ٢: بدأنا بالعدد ٤ فصارت ٦ ثم ٩، فإذا كان الناتج الحالي ١٦ فما العدد التالي ؟', opts: ['٢٠', '٢٢', '٢٤', '٢٦'], ans: 2, exp: 'نطبق القاعدة: ١٦ ضرب ٣ يساوي ٤٨، ثم ٤٨ قسمة ٢ يساوي ٢٤.' },
+            { id: 'adv_5', station: 3, level: 'رابع', q: 'مربع محيطه ٣٦ سم ووضع بجانبه مربع آخر مطابق له ليكونا مستطيلا، فما محيط المستطيل الناتج ؟', opts: ['٥٤ سم', '٧٢ سم', '٤٥ سم', '٦٠ سم'], ans: 0, exp: 'طول ضلع المربع ٣٦ قسمة ٤ يساوي ٩ سم، وعند دمجهما يصبح الطول ١٨ والعرض ٩، والمحيط ١٨ زائد ٩ زائد ١٨ زائد ٩ يساوي ٥٤ سم.' },
+            { id: 'adv_6', station: 0, level: 'رابع', q: 'لدى تاجر ٢٥٠٠ ريال اشترى بها ٤ أجهزة سعر الواحد ٤٥٠ ريالا، كم ريالا بقي معه ؟', opts: ['٦٠٠ ريال', '٧٠٠ ريال', '٨٠٠ ريال', '٦٥٠ ريال'], ans: 1, exp: 'ثمن الأجهزة ٤ ضرب ٤٥٠ يساوي ١٨٠٠ ريال، والمتبقي ٢٥٠٠ ناقص ١٨٠٠ يساوي ٧٠٠ ريال.' }
+        ];
+
+        /* =====================================================================
+           ٤. التخزين المحلي فقط عبر IndexedDB مع احتياطي localStorage
+           ===================================================================== */
+        const STORAGE_KEY = 'ppg_professor_lab_v2';
+        const IDB_NAME = 'PPGProfessorLabDB';
+        const IDB_STORE = 'stateStore';
+
+        let idbReady = null;
+
+        let state = {
+            selectedHeroLanding: 'blossom',
+            studentId: null,
+            profile: null,
+            xp: 0,
+            completedStations: [],
+            badges: [],
+            mistakes: [],
+            customQuestions: [],
+            studentsDirectory: []
+        };
+
+        let activeQuiz = {
+            mode: 'station', stationId: 0, title: '', questions: [],
+            index: 0, score: 0, earnedXp: 0, answered: false,
+            timerEnabled: false, timeLeft: 45, timerId: null
+        };
+
+        function openIDB() {
+            if (idbReady) return idbReady;
+            idbReady = new Promise(resolve => {
+                if (!('indexedDB' in window)) return resolve(null);
+                try {
+                    const req = indexedDB.open(IDB_NAME, 1);
+                    req.onupgradeneeded = () => {
+                        const db = req.result;
+                        if (!db.objectStoreNames.contains(IDB_STORE)) {
+                            db.createObjectStore(IDB_STORE);
+                        }
+                    };
+                    req.onsuccess = () => resolve(req.result);
+                    req.onerror = () => resolve(null);
+                } catch (e) {
+                    resolve(null);
+                }
+            });
+            return idbReady;
+        }
+
+        async function writeIDBState(payload) {
+            const db = await openIDB();
+            if (!db) return;
+            try {
+                const tx = db.transaction(IDB_STORE, 'readwrite');
+                tx.objectStore(IDB_STORE).put(payload, STORAGE_KEY);
+            } catch (e) {}
+        }
+
+        async function readIDBState() {
+            const db = await openIDB();
+            if (!db) return null;
+            return new Promise(resolve => {
+                try {
+                    const tx = db.transaction(IDB_STORE, 'readonly');
+                    const req = tx.objectStore(IDB_STORE).get(STORAGE_KEY);
+                    req.onsuccess = () => resolve(req.result || null);
+                    req.onerror = () => resolve(null);
+                } catch (e) {
+                    resolve(null);
+                }
+            });
+        }
+
+        function hydrateStateFromObject(raw) {
+            if (!raw || typeof raw !== 'object') return;
+            state = { ...state, ...raw };
+            if (state.profile) state.profile.classRoom = 'الصف الرابع';
+            if (Array.isArray(state.studentsDirectory)) {
+                state.studentsDirectory = state.studentsDirectory.map(s => ({ ...s, classRoom: 'الصف الرابع' }));
+            }
+            if (!state.studentId) {
+                state.studentId = 'stu_' + Math.random().toString(36).slice(2, 10) + '_' + Date.now().toString(36);
+            }
+        }
+
+        async function loadStateAsync() {
+            try {
+                const localRaw = localStorage.getItem(STORAGE_KEY);
+                if (localRaw) hydrateStateFromObject(JSON.parse(localRaw));
+            } catch (e) {}
+            const idbData = await readIDBState();
+            if (idbData) {
+                hydrateStateFromObject(idbData);
+                try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+            }
+            if (!state.studentId) {
+                state.studentId = 'stu_' + Math.random().toString(36).slice(2, 10) + '_' + Date.now().toString(36);
+            }
+        }
+
+        function calcLevel(xp) { return Math.floor(xp / 100) + 1; }
+
+        function getAllQuestions() {
+            const map = new Map();
+            DEFAULT_QUESTIONS.forEach(q => map.set(q.id, q));
+            (state.customQuestions || []).forEach(q => map.set(q.id, q));
+            return Array.from(map.values());
+        }
+
+        function getMergedStudentsDirectory() {
+            const map = new Map();
+            (state.studentsDirectory || []).forEach(s => {
+                const key = s.id || `${s.name}_${s.classRoom}`;
+                map.set(key, { ...s, source: 'محلي' });
+            });
+            return Array.from(map.values()).sort((a, b) => (b.xp || 0) - (a.xp || 0));
+        }
+
+        function saveState() {
+            if (state.profile && state.profile.name) {
+                const idx = state.studentsDirectory.findIndex(
+                    s => s.id === state.studentId || (s.name === state.profile.name && s.classRoom === 'الصف الرابع')
+                );
+                const rec = {
+                    id: state.studentId,
+                    name: state.profile.name,
+                    classRoom: 'الصف الرابع',
+                    hero: HERO_META[state.profile.hero].name,
+                    xp: state.xp,
+                    level: calcLevel(state.xp),
+                    completed: state.completedStations.length,
+                    badgesCount: state.badges.length,
+                    mistakesCount: state.mistakes.length,
+                    updatedAt: Date.now(),
+                    source: 'محلي'
+                };
+                if (idx >= 0) state.studentsDirectory[idx] = rec;
+                else state.studentsDirectory.push(rec);
+            }
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+            writeIDBState(state);
+        }
+
+        function showToast(msg, colorClass = 'bg-buttercup text-[#090A1A]') {
+            const box = document.getElementById('toast-container');
+            const el = document.createElement('div');
+            el.className = `pointer-events-auto px-4 py-3 rounded-2xl border-3 border-[#090A1A] shadow-xl font-black text-sm ${colorClass}`;
+            el.textContent = cleanText(msg);
+            box.appendChild(el);
+            setTimeout(() => el.remove(), 3000);
+        }
+
+        function fireConfetti() {
+            const colors = ['#FF4D8D', '#38BDF8', '#22C55E', '#FACC15', '#FFFFFF'];
+            for (let i = 0; i < 45; i++) {
+                const c = document.createElement('div');
+                c.className = 'confetti-piece';
+                c.style.left = Math.random() * 100 + 'vw';
+                c.style.background = colors[Math.floor(Math.random() * colors.length)];
+                c.style.animationDelay = (Math.random() * 0.6) + 's';
+                c.style.borderRadius = Math.random() > 0.5 ? '50%' : '3px';
+                document.body.appendChild(c);
+                setTimeout(() => c.remove(), 3200);
+            }
+        }
+
+        function fireSparkleStars() {
+            const colors = ['#FACC15', '#FFF7AD', '#FF4D8D', '#38BDF8', '#FFFFFF'];
+            for (let i = 0; i < 28; i++) {
+                const star = document.createElement('div');
+                star.className = 'sparkle-star';
+                const size = 14 + Math.floor(Math.random() * 20);
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                star.style.left = (5 + Math.random() * 90) + 'vw';
+                star.style.top = (8 + Math.random() * 82) + 'vh';
+                star.style.width = size + 'px';
+                star.style.height = size + 'px';
+                star.style.animationDelay = (Math.random() * 0.65) + 's';
+                star.innerHTML = `<svg viewBox="0 0 24 24" fill="${color}" width="100%" height="100%"><path d="M12 1l2.8 7.5L22 12l-7.2 3.5L12 23l-2.8-7.5L2 12l7.2-3.5z"/></svg>`;
+                document.body.appendChild(star);
+                setTimeout(() => star.remove(), 2600);
+            }
+        }
+
+        /* =====================================================================
+           ٥. شاشة الترحيب واختيار البطلة والتنقل بين التبويبات
+           ===================================================================== */
+        function selectLandingHero(heroId) {
+            state.selectedHeroLanding = HERO_META[heroId] ? heroId : 'blossom';
+            document.querySelectorAll('.hero-pick-btn').forEach(btn => {
+                const isSelected = btn.dataset.hero === state.selectedHeroLanding;
+                btn.classList.remove('border-blossom', 'border-bubbles', 'border-buttercup', 'border-white/15', 'border-3', 'border-2');
+                if (isSelected) {
+                    const borderClass = heroId === 'blossom' ? 'border-blossom' : heroId === 'bubbles' ? 'border-bubbles' : 'border-buttercup';
+                    btn.classList.add('border-3', borderClass);
+                } else {
+                    btn.classList.add('border-2', 'border-white/15');
+                }
+            });
+            SoundEngine.playTabSwitch();
+        }
+
+        function startMissionSubmit(e) {
+            e.preventDefault();
+            const nameInput = document.getElementById('student-name-input');
+            const name = nameInput ? nameInput.value.trim() : '';
+            if (!name) {
+                showToast('يرجى كتابة اسم البطلة أولا', 'bg-rose-500 text-white');
+                return;
+            }
+            const hero = state.selectedHeroLanding || 'blossom';
+            state.profile = {
+                name: cleanText(name),
+                classRoom: 'الصف الرابع',
+                hero: hero,
+                badgeColor: HERO_META[hero].color
+            };
+            saveState();
+            SoundEngine.playLaunch();
+            document.getElementById('landing-screen').classList.add('hidden');
+            const shell = document.getElementById('main-app-shell');
+            shell.classList.remove('hidden');
+            shell.classList.add('flex');
+            updateUI();
+            switchTab('home');
+            showToast(`أهلا بك يا بطلة ${state.profile.name}`);
+        }
+
+        function logoutToWelcome() {
+            document.getElementById('main-app-shell').classList.add('hidden');
+            document.getElementById('main-app-shell').classList.remove('flex');
+            document.getElementById('landing-screen').classList.remove('hidden');
+            if (state.profile && state.profile.name) {
+                document.getElementById('student-name-input').value = state.profile.name;
+            }
+        }
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-view').forEach(v => v.classList.add('hidden'));
+            const target = document.getElementById('view-' + tabId);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-tab').forEach(btn => {
+                const active = btn.dataset.tab === tabId;
+                btn.classList.toggle('border-blossom', active);
+                btn.classList.toggle('text-white', active);
+                btn.classList.toggle('font-black', active);
+                btn.classList.toggle('border-transparent', !active);
+                btn.classList.toggle('text-gray-300', !active);
+            });
+
+            if (tabId === 'map') renderMap();
+            if (tabId === 'profile') renderBadges();
+            if (tabId === 'mistakes') renderMistakes();
+            if (tabId === 'quick') {
+                const quickMojo = document.getElementById('quick-mojo-svg');
+                if (quickMojo) quickMojo.innerHTML = getCharacterSvg('mojo');
+            }
+            SoundEngine.playTabSwitch();
+        }
+
+        function updateUI() {
+            if (!state.profile) return;
+            const heroId = state.profile.hero || 'blossom';
+            const meta = HERO_META[heroId] || HERO_META.blossom;
+            const level = calcLevel(state.xp);
+
+            document.getElementById('header-hero-avatar').innerHTML = getCharacterSvg(heroId);
+            document.getElementById('header-student-name').textContent = cleanText(state.profile.name);
+            document.getElementById('header-hero-label').textContent = `${meta.name} · الصف الرابع`;
+            document.getElementById('header-xp').textContent = `${toArabicDigits(state.xp)} XP`;
+            document.getElementById('header-level').textContent = `المستوى ${toArabicDigits(level)}`;
+
+            const mistakesBadge = document.getElementById('mistakes-badge');
+            if (state.mistakes.length > 0) {
+                mistakesBadge.classList.remove('hidden');
+                mistakesBadge.textContent = toArabicDigits(state.mistakes.length);
+            } else {
+                mistakesBadge.classList.add('hidden');
+            }
+
+            document.getElementById('home-hero-svg').innerHTML = getCharacterSvg(heroId);
+            document.getElementById('home-student-name').textContent = cleanText(state.profile.name);
+            document.getElementById('home-hero-quote').textContent = meta.quote;
+            document.getElementById('home-mojo-svg').innerHTML = getCharacterSvg('mojo');
+            document.getElementById('stat-xp').textContent = toArabicDigits(state.xp);
+            document.getElementById('stat-stations').textContent = `${toArabicDigits(state.completedStations.length)} من ٤`;
+            document.getElementById('stat-badges').textContent = toArabicDigits(state.badges.length);
+            document.getElementById('stat-mistakes').textContent = toArabicDigits(state.mistakes.length);
+
+            document.getElementById('cert-hero-svg').innerHTML = getCharacterSvg(heroId);
+            document.getElementById('cert-student-name').textContent = cleanText(state.profile.name);
+            document.getElementById('cert-student-meta').textContent = `الصف الرابع · البطلة ${meta.name}`;
+            document.getElementById('cert-xp').textContent = `${toArabicDigits(state.xp)} XP`;
+            document.getElementById('cert-level').textContent = `المستوى ${toArabicDigits(level)}`;
+            const pill = document.getElementById('cert-badge-color-pill');
+            if (pill && state.profile.badgeColor) pill.style.backgroundColor = state.profile.badgeColor;
+
+            document.getElementById('mistakes-prof-svg').innerHTML = getCharacterSvg('professor');
+            document.getElementById('mistakes-count-pill').textContent = `${toArabicDigits(state.mistakes.length)} أخطاء`;
+
+            renderMap();
+            renderBadges();
+            renderMistakes();
+        }
+
+        function changeActiveHero(heroId) {
+            if (!state.profile || !HERO_META[heroId]) return;
+            state.profile.hero = heroId;
+            saveState();
+            updateUI();
+            showToast(`تم تبديل البطلة إلى ${HERO_META[heroId].name}`);
+        }
+
+        function changeBadgeColor(hex) {
+            if (!state.profile) return;
+            state.profile.badgeColor = hex;
+            saveState();
+            updateUI();
+            showToast('تم تحديث لون الشارة في الشهادة');
+        }
+
+        function renderMap() {
+            const container = document.getElementById('townsville-map-container');
+            if (!container) return;
+            container.innerHTML = STATIONS.map(st => {
+                const done = state.completedStations.includes(st.id);
+                const qCount = getAllQuestions().filter(q => q.station === st.id).length;
+                return `
+                <div class="bg-townsvilleLight rounded-3xl p-5 comic-card flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="flex items-center gap-4 text-center sm:text-right flex-col sm:flex-row">
+                        <div class="w-20 h-20 shrink-0 rounded-2xl bg-townsvilleDark border-2 border-[#090A1A] p-1">${getCharacterSvg(st.hero)}</div>
+                        <div>
+                            <span class="inline-block text-[11px] font-black px-3 py-0.5 rounded-full border border-[#090A1A] mb-1.5" style="background:${done ? '#22C55E' : st.color}; color:#090A1A;">
+                                ${done ? 'مكتملة' : 'جاهزة للتحدي'} · ${toArabicDigits(qCount)} أسئلة
+                            </span>
+                            <h3 class="text-base sm:text-lg font-black text-white">${cleanText(st.title)}</h3>
+                            <p class="text-xs text-gray-300 mt-1">${cleanText(st.desc)}</p>
+                        </div>
+                    </div>
+                    <button onclick="startStationQuiz(${st.id})" class="w-full sm:w-auto py-3 px-6 rounded-2xl font-black text-sm text-[#090A1A] comic-btn shrink-0" style="background:${st.color};">
+                        ${done ? 'إعادة المهمة' : 'ابدئي المحطة'}
+                    </button>
+                </div>`;
+            }).join('');
+        }
+
+        function renderBadges() {
+            const grid = document.getElementById('badges-grid');
+            if (!grid) return;
+            grid.innerHTML = BADGES_CONFIG.map(b => {
+                const unlocked = state.badges.includes(b.id);
+                return `
+                <div class="rounded-2xl p-4 border-2 border-[#090A1A] flex items-center gap-3 ${unlocked ? 'bg-townsvilleDark border-yellow-400' : 'bg-townsvilleDark/50 opacity-60'}">
+                    <div class="w-14 h-14 shrink-0 ${unlocked ? '' : 'grayscale'}">${getCharacterSvg(b.hero)}</div>
+                    <div>
+                        <p class="font-black text-sm ${unlocked ? 'text-yellow-300' : 'text-gray-300'}">${cleanText(b.title)}</p>
+                        <p class="text-xs text-gray-400 mt-0.5">${cleanText(b.desc)}</p>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function renderMistakes() {
+            const container = document.getElementById('mistakes-list-container');
+            if (!container) return;
+            if (state.mistakes.length === 0) {
+                container.innerHTML = `<div class="bg-townsvilleLight rounded-3xl p-8 comic-card text-center">
+                    <p class="text-lg font-black text-buttercup">دفتر أخطائك نظيف تماما يا بطلة</p>
+                    <p class="text-xs text-gray-300 mt-1">استمري في حل التحديات والمحطات للحفاظ على تميزك</p>
+                </div>`;
+                return;
+            }
+            const letters = ['أ', 'ب', 'ج', 'د'];
+            container.innerHTML = state.mistakes.map((m, i) => {
+                const opts = Array.isArray(m.opts) && m.opts.length > 0 ? m.opts : null;
+                const optsHtml = opts
+                    ? `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
+                        ${opts.map((opt, idx) => `
+                            <button type="button" onclick="retryMistakeOption(${i}, ${idx})"
+                                class="w-full text-right p-3 rounded-2xl bg-townsvilleDark border-2 border-white/15 hover:border-yellow-400 font-bold text-white text-sm transition flex items-center gap-2.5">
+                                <span class="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center font-black text-yellow-300 shrink-0">${letters[idx]}</span>
+                                <span>${formatMathHtml(opt)}</span>
+                            </button>`).join('')}
+                       </div>`
+                    : `<button onclick="resolveMistake(${i})" class="bg-buttercup text-[#090A1A] text-xs font-black px-4 py-2 rounded-xl comic-btn">فهمت الشرح +١٠ XP</button>`;
+                const visualHtml = getQuestionVisualHtml(m.visual);
+                return `
+                <div class="bg-townsvilleLight rounded-3xl p-5 comic-card space-y-3">
+                    <div class="flex items-start justify-between gap-3">
+                        <span class="bg-white/10 text-yellow-200 text-[11px] font-black px-3 py-1 rounded-full">المستوى: ${cleanText(m.level || 'رابع')}</span>
+                        <span class="text-[11px] font-bold text-gray-300">أعيدي الحل لكسب ١٥ XP</span>
+                    </div>
+                    <h4 class="text-base font-black text-white leading-relaxed">${formatMathHtml(m.q)}</h4>
+                    ${visualHtml ? `<div class="flex justify-center py-2">${visualHtml}</div>` : ''}
+                    ${optsHtml}
+                    <div id="mistake-fb-${i}" class="hidden p-3 rounded-2xl border-2 border-[#090A1A] text-xs leading-relaxed"></div>
+                </div>`;
+            }).join('');
+        }
+
+        function retryMistakeOption(mistakeIndex, choiceIdx) {
+            const m = state.mistakes[mistakeIndex];
+            if (!m) return;
+            const fb = document.getElementById(`mistake-fb-${mistakeIndex}`);
+            if (choiceIdx === m.ans) {
+                SoundEngine.playCorrect();
+                state.xp += 15;
+                state.mistakes.splice(mistakeIndex, 1);
+                saveState();
+                updateUI();
+                showToast('إجابة صحيحة يا بطلة تم كسب ١٥ XP وإزالة السؤال من الدفتر');
+            } else {
+                SoundEngine.playWrong();
+                if (fb) {
+                    fb.classList.remove('hidden', 'bg-buttercup/20');
+                    fb.classList.add('bg-rose-500/20', 'text-rose-200');
+                    fb.innerHTML = `<span class="font-black block mb-1">حاولي مرة أخرى يا بطلة</span>${formatMathHtml(m.exp || '')}`;
+                }
+            }
+        }
+
+        function resolveMistake(index) {
+            state.mistakes.splice(index, 1);
+            state.xp += 10;
+            SoundEngine.playCorrect();
+            saveState();
+            updateUI();
+            showToast('أحسنت يا بطلة تم كسب ١٠ XP وإزالة الخطأ');
+        }
+
+        /* =====================================================================
+           ٦. إدارة الاختبارات التفاعلية والمؤقت
+           ===================================================================== */
+        function shuffleOptionsForQuestion(q) {
+            const indexed = q.opts.map((text, idx) => ({ text, isCorrect: idx === q.ans }));
+            for (let i = indexed.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [indexed[i], indexed[j]] = [indexed[j], indexed[i]];
+            }
+            return { ...q, opts: indexed.map(o => o.text), ans: indexed.findIndex(o => o.isCorrect) };
+        }
+
+        function stopQuizTimer() {
+            if (activeQuiz.timerId) {
+                clearInterval(activeQuiz.timerId);
+                activeQuiz.timerId = null;
+            }
+        }
+
+        function startQuizTimer() {
+            stopQuizTimer();
+            const badge = document.getElementById('quiz-timer-badge');
+            if (!activeQuiz.timerEnabled) {
+                badge.classList.add('hidden');
+                return;
+            }
+            activeQuiz.timeLeft = 45;
+            badge.classList.remove('hidden');
+            badge.textContent = `${toArabicDigits(activeQuiz.timeLeft)} ث`;
+            activeQuiz.timerId = setInterval(() => {
+                activeQuiz.timeLeft -= 1;
+                badge.textContent = `${toArabicDigits(Math.max(0, activeQuiz.timeLeft))} ث`;
+                if (activeQuiz.timeLeft <= 0) {
+                    stopQuizTimer();
+                    if (!activeQuiz.answered) selectQuizOption(-1);
+                }
+            }, 1000);
+        }
+
+        function startStationQuiz(stationId) {
+            const st = STATIONS.find(s => s.id === stationId) || STATIONS[0];
+            const qs = getAllQuestions().filter(q => q.station === stationId).map(shuffleOptionsForQuestion);
+            activeQuiz = {
+                mode: 'station', stationId: st.id, title: st.title, questions: qs,
+                index: 0, score: 0, earnedXp: 0, answered: false,
+                timerEnabled: false, timeLeft: 45, timerId: null
+            };
+            openQuizModal();
+        }
+
+        function startMojoQuickChallenge() {
+            const timerToggle = document.getElementById('quick-timer-toggle');
+            activeQuiz = {
+                mode: 'quick', stationId: 0, title: 'تحديات موجو جوجو السريعة',
+                questions: QUICK_CHALLENGE_QUESTIONS.map(shuffleOptionsForQuestion),
+                index: 0, score: 0, earnedXp: 0, answered: false,
+                timerEnabled: timerToggle ? timerToggle.checked : true, timeLeft: 45, timerId: null
+            };
+            openQuizModal();
+        }
+
+        function openQuizModal() {
+            document.getElementById('quiz-modal').classList.remove('hidden');
+            document.getElementById('quiz-modal').classList.add('flex');
+            renderQuizQuestion();
+        }
+
+        function renderQuizQuestion() {
+            const q = activeQuiz.questions[activeQuiz.index];
+            if (!q) return finishQuiz();
+            activeQuiz.answered = false;
+            document.getElementById('quiz-title').textContent = cleanText(activeQuiz.title);
+            document.getElementById('quiz-level-badge').textContent = `المستوى: ${cleanText(q.level || 'رابع')}`;
+            document.getElementById('quiz-counter').textContent = `السؤال ${toArabicDigits(activeQuiz.index + 1)} من ${toArabicDigits(activeQuiz.questions.length)}`;
+            document.getElementById('quiz-header-hero').innerHTML = getCharacterSvg(state.profile ? state.profile.hero : 'blossom');
+            document.getElementById('quiz-progress-fill').style.width = `${((activeQuiz.index + 1) / activeQuiz.questions.length) * 100}%`;
+            document.getElementById('quiz-question-text').innerHTML = formatMathHtml(q.q);
+
+            const visualBox = document.getElementById('quiz-visual-container');
+            const visualHtml = getQuestionVisualHtml(q.visual);
+            if (visualBox) {
+                if (visualHtml) {
+                    visualBox.innerHTML = visualHtml;
+                    visualBox.classList.remove('hidden');
+                } else {
+                    visualBox.innerHTML = '';
+                    visualBox.classList.add('hidden');
+                }
+            }
+
+            const letters = ['أ', 'ب', 'ج', 'د'];
+            document.getElementById('quiz-options-container').innerHTML = q.opts.map((opt, idx) => `
+                <button type="button" id="qopt-${idx}" onclick="selectQuizOption(${idx})"
+                    class="w-full text-right p-4 rounded-2xl bg-townsvilleDark border-2 border-white/15 hover:border-yellow-400 font-bold text-white transition flex items-center gap-3">
+                    <span class="w-8 h-8 rounded-xl bg-white/10 flex items-center justify-center font-black text-yellow-300 shrink-0">${letters[idx]}</span>
+                    <span>${formatMathHtml(opt)}</span>
+                </button>`).join('');
+
+            document.getElementById('quiz-feedback-box').classList.add('hidden');
+            document.getElementById('quiz-next-btn').classList.add('hidden');
+            startQuizTimer();
+        }
+
+        function selectQuizOption(idx) {
+            if (activeQuiz.answered) return;
+            activeQuiz.answered = true;
+            stopQuizTimer();
+            const q = activeQuiz.questions[activeQuiz.index];
+            const isCorrect = idx === q.ans;
+
+            q.opts.forEach((_, i) => {
+                const btn = document.getElementById(`qopt-${i}`);
+                if (!btn) return;
+                btn.disabled = true;
+                if (i === q.ans) btn.classList.add('border-buttercup', 'bg-buttercup/20');
+                else if (i === idx) btn.classList.add('border-rose-500', 'bg-rose-500/20');
+            });
+
+            const fb = document.getElementById('quiz-feedback-box');
+            const fbTitle = document.getElementById('quiz-feedback-title');
+            const fbExp = document.getElementById('quiz-explanation-text');
+            const fbAvatar = document.getElementById('quiz-feedback-avatar');
+            fb.classList.remove('hidden', 'bg-buttercup/20', 'bg-rose-500/20');
+
+            if (isCorrect) {
+                const pts = activeQuiz.mode === 'quick' ? 50 : 25;
+                activeQuiz.score += 1;
+                activeQuiz.earnedXp += pts;
+                state.xp += pts;
+                fb.classList.add('bg-buttercup/20');
+                fbTitle.textContent = `إجابة رائعة يا بطلة +${toArabicDigits(pts)} XP`;
+                fbTitle.className = 'font-black text-base mb-1 text-buttercup';
+                fbAvatar.innerHTML = getCharacterSvg(state.profile ? state.profile.hero : 'blossom');
+                SoundEngine.playCorrect();
+            } else {
+                fb.classList.add('bg-rose-500/20');
+                fbTitle.textContent = idx === -1 ? 'انتهى الوقت راجعي شرح البروفيسور' : 'إجابة غير صحيحة راجعي شرح البروفيسور';
+                fbTitle.className = 'font-black text-base mb-1 text-rose-300';
+                fbAvatar.innerHTML = getCharacterSvg('professor');
+                state.mistakes.push({
+                    id: q.id, level: q.level, q: q.q, visual: q.visual || null, opts: q.opts, ans: q.ans, correctText: q.opts[q.ans], exp: q.exp
+                });
+                SoundEngine.playWrong();
+            }
+            fbExp.innerHTML = formatMathHtml(q.exp);
+            saveState();
+            const nextBtn = document.getElementById('quiz-next-btn');
+            nextBtn.textContent = activeQuiz.index + 1 >= activeQuiz.questions.length ? 'عرض النتيجة' : 'السؤال التالي';
+            nextBtn.classList.remove('hidden');
+        }
+
+        function nextQuizQuestion() {
+            activeQuiz.index += 1;
+            if (activeQuiz.index >= activeQuiz.questions.length) finishQuiz();
+            else renderQuizQuestion();
+        }
+        function openCertificatePrint() {
+            if (!state.profile) return;
+            SoundEngine.playCertificateFanfare();
+            fireSparkleStars();
+            fireConfetti();
+            showToast('مبروك يا بطلة جاري تجهيز شهادتك المضيئة');
+            const name = cleanText(state.profile.name || 'بطلة الرياضيات');
+            const meta = HERO_META[state.profile.hero] || HERO_META.blossom;
+            const xpText = `${toArabicDigits(state.xp)} XP`;
+            const levelText = `المستوى ${toArabicDigits(calcLevel(state.xp))}`;
+            const stationsText = `${toArabicDigits(state.completedStations.length)} من ٤`;
+
+            const certEl = document.getElementById('printable-certificate');
+            document.body.classList.add('cert-active-print');
+
+            const cleanup = () => {
+                document.body.classList.remove('cert-active-print');
+                window.removeEventListener('afterprint', cleanup);
+            };
+            window.addEventListener('afterprint', cleanup);
+
+            setTimeout(() => {
+                try {
+                    window.print();
+                } catch (e) {
+                    cleanup();
+                }
+            }, 950);
+
+            setTimeout(() => {
+                if (document.body.classList.contains('cert-active-print') && certEl) {
+                    const win = window.open('', '_blank', 'width=980,height=680');
+                    if (win) {
+                        win.document.open();
+                        win.document.write(`<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>شهادة إنجاز - مدرسة الموهوبات العلمية بالطائف</title>
+  <style>
+    @page { size: A4 landscape; margin: 12mm; }
+    body { font-family: "Tajawal", sans-serif; background: #14162E; color: #fff; margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+    .box { border: 4px solid #FACC15; border-radius: 24px; padding: 36px; max-width: 860px; width: 100%; text-align: center; background: #1E2142; box-shadow: 0 0 35px rgba(250, 204, 21, 0.35); }
+    h1 { color: #FACC15; margin: 8px 0; }
+    .name { font-size: 2rem; font-weight: 900; color: #FF4D8D; margin: 12px 0; }
+    .meta { display: flex; justify-content: center; gap: 24px; font-weight: 800; margin: 16px 0; color: #38BDF8; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div>مدرسة الموهوبات العلمية بالطائف</div>
+    <h1>شهادة إنجاز رسمية</h1>
+    <div class="name">${name}</div>
+    <div>البطلة ${meta.name} · الصف الرابع</div>
+    <div class="meta">
+      <div>${xpText}</div>
+      <div>${levelText}</div>
+      <div>المحطات المنجزة: ${stationsText}</div>
+    </div>
+    <div>إعداد المعلمة تهاني الزنبقي</div>
+  </div>
+  <script>window.onload = function () { window.print(); };<\/script>
+</body>
+</html>`);
+                        win.document.close();
+                    }
+                    cleanup();
+                }
+            }, 1850);
+        }
+
+        function finishQuiz() {
+            stopQuizTimer();
+            document.getElementById('quiz-modal').classList.add('hidden');
+            document.getElementById('quiz-modal').classList.remove('flex');
+
+            const totalQuestions = activeQuiz.questions.length;
+            const wrongCount = totalQuestions - activeQuiz.score;
+            const resultHeading = document.getElementById('result-heading');
+            const resultSubheading = document.getElementById('result-subheading');
+
+            if (activeQuiz.mode === 'station') {
+                if (wrongCount < 4) {
+                    if (!state.completedStations.includes(activeQuiz.stationId)) {
+                        state.completedStations.push(activeQuiz.stationId);
+                    }
+                    const badgeObj = BADGES_CONFIG[activeQuiz.stationId];
+                    if (badgeObj && !state.badges.includes(badgeObj.id)) {
+                        state.badges.push(badgeObj.id);
+                    }
+                    if (state.completedStations.length === STATIONS.length && !state.badges.includes('b_professor')) {
+                        state.badges.push('b_professor');
+                    }
+                    resultHeading.textContent = 'تم إنقاذ تاونزفيل';
+                    resultSubheading.textContent = 'لقد أتممت المهمة بنجاح مذهل ونلت الوسام';
+                    SoundEngine.playVictory();
+                    fireConfetti();
+                } else {
+                    resultHeading.textContent = 'محاولة شجاعة يا بطلة';
+                    resultSubheading.textContent = 'كل خطأ هو خطوة نحو الإتقان راجعي دفتر أخطائك وحاولي مرة أخرى لتنالي الوسام';
+                    SoundEngine.playWrong();
+                }
+            } else {
+                resultHeading.textContent = wrongCount < 4 ? 'أداء مذهل في التحدي' : 'محاولة شجاعة يا بطلة';
+                resultSubheading.textContent = wrongCount < 4
+                    ? 'لقد تغلبت على تحديات موجو جوجو بذكائك'
+                    : 'كل خطأ هو خطوة نحو الإتقان راجعي دفتر أخطائك وحاولي مرة أخرى';
+                if (activeQuiz.score > 0) SoundEngine.playCorrect();
+            }
+
+            saveState();
+            updateUI();
+
+            document.getElementById('result-hero-svg').innerHTML = getCharacterSvg(state.profile.hero);
+            document.getElementById('result-score').textContent = `${toArabicDigits(activeQuiz.score)} من ${toArabicDigits(totalQuestions)}`;
+            document.getElementById('result-xp-earned').textContent = `${toArabicDigits(activeQuiz.earnedXp)} XP`;
+            document.getElementById('result-modal').classList.remove('hidden');
+            document.getElementById('result-modal').classList.add('flex');
+        }
+
+        function closeResultModal() {
+            document.getElementById('result-modal').classList.add('hidden');
+            document.getElementById('result-modal').classList.remove('flex');
+        }
+
+        function exitQuiz() {
+            stopQuizTimer();
+            document.getElementById('quiz-modal').classList.add('hidden');
+            document.getElementById('quiz-modal').classList.remove('flex');
+            updateUI();
+        }
+
+        /* =====================================================================
+           ٨. مختبر المعلمة بكلمة المرور ٦٣٥١
+           ===================================================================== */
+        function openTeacherAuthModal() {
+            document.getElementById('auth-professor-svg').innerHTML = getCharacterSvg('professor');
+            document.getElementById('teacher-pass-input').value = '';
+            document.getElementById('teacher-auth-modal').classList.remove('hidden');
+            document.getElementById('teacher-auth-modal').classList.add('flex');
+        }
+
+        function closeTeacherAuthModal() {
+            document.getElementById('teacher-auth-modal').classList.add('hidden');
+            document.getElementById('teacher-auth-modal').classList.remove('flex');
+        }
+
+        function verifyTeacherPassword(e) {
+            e.preventDefault();
+            const rawPass = document.getElementById('teacher-pass-input').value.trim();
+            const normalizedPass = normalizeDigitsToWestern(rawPass);
+            if (normalizedPass === '6351') {
+                closeTeacherAuthModal();
+                openTeacherModal();
+            } else {
+                showToast('كلمة المرور غير صحيحة', 'bg-rose-500 text-white');
+            }
+        }
+
+        function openTeacherModal() {
+            document.getElementById('teacher-header-prof').innerHTML = getCharacterSvg('professor');
+            document.getElementById('teacher-modal').classList.remove('hidden');
+            document.getElementById('teacher-modal').classList.add('flex');
+            renderTeacherTable();
+        }
+
+        function closeTeacherModal() {
+            document.getElementById('teacher-modal').classList.add('hidden');
+            document.getElementById('teacher-modal').classList.remove('flex');
+        }
+
+        function saveCloudConfigFromTeacher(e) {
+            if (e) e.preventDefault();
+            showToast('المزامنة السحابية متوقفة حاليا، المنصة تعمل بوضع الحفظ المحلي فقط');
+        }
+
+        function syncNowFromTeacher() {
+            saveState();
+            renderTeacherTable();
+            showToast('تم تحديث السجل المحلي بنجاح');
+        }
+
+        function renderTeacherTable() {
+            const list = getMergedStudentsDirectory();
+            document.getElementById('teacher-students-count').textContent = `إجمالي الطالبات: ${toArabicDigits(list.length)} · الوضع: حفظ محلي فقط`;
+            document.getElementById('teacher-students-tbody').innerHTML = list.length === 0
+                ? `<tr><td colspan="7" class="py-5 text-center text-gray-400">لا توجد طالبات مسجلات حاليا</td></tr>`
+                : list.map(s => `
+                    <tr>
+                        <td class="py-3 px-3 font-bold">${cleanText(s.name)}</td>
+                        <td class="py-3 px-3">الصف الرابع</td>
+                        <td class="py-3 px-3 text-bubbles font-bold">${cleanText(s.hero)}</td>
+                        <td class="py-3 px-3 text-yellow-300 font-black">${toArabicDigits(s.xp)} XP</td>
+                        <td class="py-3 px-3 text-buttercup font-bold">${toArabicDigits(s.completed)} من ٤</td>
+                        <td class="py-3 px-3 text-xs text-gray-200">${toArabicDigits(s.badgesCount || 0)} شارة · ${toArabicDigits(s.mistakesCount || 0)} خطأ</td>
+                        <td class="py-3 px-3 text-xs font-black text-buttercup">محلي</td>
+                    </tr>`).join('');
+        }
+
+        function handleAddQuestion(e) {
+            e.preventDefault();
+            const q = {
+                id: 'cust_' + Date.now(),
+                station: Number(document.getElementById('tq-station').value),
+                level: document.getElementById('tq-level').value === 'ثالث' ? 'ثالث' : 'رابع',
+                q: cleanText(document.getElementById('tq-question').value.trim()),
+                opts: [
+                    cleanText(document.getElementById('tq-opt-0').value.trim()),
+                    cleanText(document.getElementById('tq-opt-1').value.trim()),
+                    cleanText(document.getElementById('tq-opt-2').value.trim()),
+                    cleanText(document.getElementById('tq-opt-3').value.trim())
+                ],
+                ans: Number(document.getElementById('tq-correct').value),
+                exp: cleanText(document.getElementById('tq-explanation').value.trim()),
+                createdAt: Date.now()
+            };
+            state.customQuestions.push(q);
+            saveState();
+            e.target.reset();
+            renderMap();
+            showToast('تم حفظ السؤال محليا للمحطة');
+        }
+
+        function exportStudentsCSV() {
+            const list = getMergedStudentsDirectory();
+            let csv = '\uFEFFاسم الطالبة,الصف,الشخصية,النقاط XP,المحطات المنجزة,الشارات,الأخطاء,المصدر\n';
+            list.forEach(s => {
+                csv += `${cleanText(s.name)},الصف الرابع,${cleanText(s.hero)},${toArabicDigits(s.xp)},${toArabicDigits(s.completed)} من ٤,${toArabicDigits(s.badgesCount || 0)},${toArabicDigits(s.mistakesCount || 0)},${cleanText(s.source || 'محلي')}\n`;
+            });
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'تقرير_مختبر_البروفيسور_الصف_الرابع.csv';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('تم تصدير تقرير CSV بنجاح');
+        }
+
+        function resetAllDataConfirm() {
+            localStorage.removeItem(STORAGE_KEY);
+            writeIDBState(null);
+            state = { selectedHeroLanding: 'blossom', studentId: 'stu_' + Date.now(), profile: null, xp: 0, completedStations: [], badges: [], mistakes: [], customQuestions: [], studentsDirectory: [] };
+            closeTeacherModal();
+            logoutToWelcome();
+            showToast('تم مسح البيانات المحلية وإعادة الضبط', 'bg-rose-500 text-white');
+        }
+
+        /* التهيئة الأولية */
+        window.onload = async function () {
+            try {
+                const savedSound = localStorage.getItem('ppg_sound_enabled');
+                if (savedSound === '0') SoundEngine.enabled = false;
+            } catch (e) {}
+            updateSoundButtonLabel();
+            await loadStateAsync();
+            document.getElementById('welcome-svg-blossom').innerHTML = getCharacterSvg('blossom');
+            document.getElementById('welcome-svg-bubbles').innerHTML = getCharacterSvg('bubbles');
+            document.getElementById('welcome-svg-buttercup').innerHTML = getCharacterSvg('buttercup');
+            document.getElementById('welcome-svg-professor').innerHTML = getCharacterSvg('professor');
+            document.getElementById('pick-svg-blossom').innerHTML = getCharacterSvg('blossom');
+            document.getElementById('pick-svg-bubbles').innerHTML = getCharacterSvg('bubbles');
+            document.getElementById('pick-svg-buttercup').innerHTML = getCharacterSvg('buttercup');
+        };
+    </script>
+</body>
+</html>
